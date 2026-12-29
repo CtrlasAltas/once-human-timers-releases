@@ -4,7 +4,7 @@
 
 ## Download
 
-**Latest native testing build: [Download 0.3.0 Alpha 4 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha4/Once_Human_Timers_0.3.0-alpha4_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha4)
+**Latest native testing build: [Download 0.3.0 Alpha 5 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha5/Once_Human_Timers_0.3.0-alpha5_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha5)
 
 
 | Channel | For | Download |
@@ -20,8 +20,8 @@ The native testing app installs separately from the stable app, so you can keep 
 - Custom countdowns, recurring timers, a counter and saved layouts.
 - Floating timers over other apps, configurable opacity and font size.
 - Sound and notification alerts, including your own MP3.
-- Ten borderless theme presets (including pure-black AMOLED, Terminal, Magenta, Dusty Rose and Blush Pink), with a custom theme editor and individual color resets.
-- Personal dashboard wallpaper with a live preview, brightness, blur, card opacity, Fit/Fill and positioning.
+- Eleven borderless theme presets (including pure-black AMOLED, Terminal, Ember, Magenta, Dusty Rose and Blush Pink), arranged by color, with a custom theme editor and individual color resets.
+- Personal dashboard wallpaper with a live preview, brightness, blur, unrestricted 0–100% card opacity, Fit/Fill and positioning.
 - Compact list and Grid dashboard styles in Settings → Timers & layouts.
 - No ads, accounts, analytics or tracking by the app. Timers work offline.
 
@@ -38,7 +38,9 @@ Only download the APK from this official repository. Android may show a sideload
 
 ## Update the app
 
-From native Alpha 3 onward, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Download it, then select Install update and approve Android's installer. If Android asks permission to install from Once Human Timers, grant it for this step and return to the install button. The app verifies the APK's package, version and official signing certificate before offering installation. You can also download the new APK manually via Releases and install it over the previous version of that channel without uninstalling it.
+**Alpha 3 and Alpha 4 users:** install Alpha 5 manually over your existing native preview (without uninstalling) if the earlier updater stalls at 100%.
+
+From native Alpha 5 onward, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Select Download update, wait for the separate verification stage, then select Install update and approve Android's installer. If installation permission is missing, use Allow app updates or Settings → Android setup → Install app updates. Return to About; the verified APK will be retained and rechecked before installation. The app verifies the APK's package, version, official signing certificate and GitHub checksum when provided. You can always download the APK manually via Releases and install it over the previous version of the same channel without uninstalling.
 
 Stable builds use their own update channel. Never try to replace the native preview with the stable APK. The app does not check for updates automatically or install silently.
 
@@ -48,7 +50,7 @@ Stable builds use their own update channel. Never try to replace the native prev
 
 Please include the app version (shown in About), Android version, device model, steps to reproduce the issue, expected behavior, and relevant screenshots if available. Reports are public and require a GitHub account. Do not include account details, personal information or private screenshots. 
 
-Areas especially useful to test: all ten presets, dark and light themes, live wallpaper and slider adjustments, both compact dashboard styles, custom theme preview, floating timers, notifications while the screen is off, and the update flow.
+Areas especially useful to test: all eleven presets, dark and light themes, live wallpaper and slider adjustments, both compact dashboard styles, custom theme preview, floating timers, notifications while the screen is off, and the update flow.
 
 ## Privacy and permissions
 
@@ -56,7 +58,7 @@ Timer data, themes, layouts and preferences stay on your device. A selected wall
 
 ## Known limitations
 
-Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Card opacity may be limited to maintain readable timer text against your wallpaper. Native theme and layout features still need real-device testing. The native preview is not a replacement for the established stable installation yet.
+Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The revised in-app update flow still needs end-to-end testing on a physical Android device with a subsequent release. Native theme and layout features still need real-device testing. The native preview is not a replacement for the established stable installation yet.
 
 ## Disclaimer
 
