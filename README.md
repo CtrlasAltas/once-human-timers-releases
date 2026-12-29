@@ -1,2 +1,60 @@
-# once-human-timers-releases
-Official APK downloads and changelogs for Once Human Timers. Source code is maintained separately.
+# Once Human Timers
+
+**An independent, unofficial Android companion for Once Human.** A lightweight, offline-first timer app that helps you keep track of game resets, recurring activities and your own countdowns.
+
+## Download
+
+| Channel | For | Download |
+| --- | --- | --- |
+| Native testing (Alpha/Beta) | Testers who want to try the latest native Android features and report bugs | [Testing releases (marked Pre-release)](https://github.com/CtrlasAltas/once-human-timers-releases/releases) |
+| Stable | Players who prefer the established build | [Latest stable APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/latest) |
+
+The native testing app installs separately from the stable app, so you can keep both. Testing builds may contain bugs and their settings are separate. No migration from the stable app is performed yet.
+
+## What it does
+
+- Built-in reset timers, including loot, deviation box, daily and weekly resets and the Visional Wheel.
+- Custom countdowns, recurring timers, a counter and saved layouts.
+- Floating timers over other apps, configurable opacity and font size.
+- Sound and notification alerts, including your own MP3.
+- Multiple themes and a custom theme editor.
+- No ads, accounts, analytics or tracking by the app. Timers work offline.
+
+## Install on Android
+
+The native preview requires Android 8.0 (API 26) or newer.
+
+1. Open a release above and download the actual **.apk** under Assets. You do not need the source code ZIP.
+2. Open the downloaded APK. If Android asks, allow installation from the browser or file manager that you used to download it. Confirm the installation.
+3. Open Once Human Timers Native Preview. In Settings → Android setup, allow the permissions you need: notifications for alerts, exact alarms for scheduled reminders, and floating-window access if you want to use overlays.
+4. If your device delays alerts while sleeping, review its battery optimization and background-running settings. Normal timer functionality does not require continuous internet access.
+
+Only download the APK from this official repository. Android may show a sideloading warning because this app is distributed directly rather than through Google Play. You do not need to turn off Play Protect.
+
+## Update the app
+
+From native Alpha 3 onward, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Download it, then select Install update and approve Android's installer. If Android asks permission to install from Once Human Timers, grant it for this step and return to the install button. The app verifies the APK's package, version and official signing certificate before offering installation. You can also download the new APK manually via Releases and install it over the previous version of that channel without uninstalling it.
+
+Stable builds use their own update channel. Never try to replace the native preview with the stable APK. The app does not check for updates automatically or install silently.
+
+## Feedback & testing
+
+[Report a bug or suggest a feature](https://github.com/CtrlasAltas/once-human-timers-releases/issues/new/choose). You can also open this link from **Settings → About → Send feedback** in the native testing app.
+
+Please include the app version (shown in About), Android version, device model, steps to reproduce the issue, expected behavior, and relevant screenshots if available. Reports are public and require a GitHub account. Do not include account details, personal information or private screenshots. 
+
+Areas especially useful to test: dark and light themes, changes while dragging sliders, custom theme preview, floating timers, notifications while the screen is off, and the update flow.
+
+## Privacy and permissions
+
+Timer data, themes, layouts and preferences stay on your device. The native app uses internet access only when you manually check for or download updates through GitHub. Help and feedback links open your browser; GitHub handles its own sign-in and privacy practices. The app does not automatically transmit logs, settings or personal information. Exact alarms, notifications, overlays and foreground services support the timer features. Android's install permission is only used for user-approved updates.
+
+## Known limitations
+
+Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Some native theme and layout features are still being refined. The native preview is not a replacement for the established stable installation yet.
+
+## Disclaimer
+
+This is an unofficial fan-made companion, not affiliated with or endorsed by Once Human or its publisher. It does not modify the game or interact with game files or accounts.
+
+This public repository is for APK distribution, release notes, installation instructions and feedback only. Application source code is maintained in a separate private repository.
