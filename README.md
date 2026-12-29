@@ -4,7 +4,7 @@
 
 ## Download
 
-**Latest native testing build: [Download 0.3.0 Alpha 3 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha3/Once_Human_Timers_0.3.0-alpha3_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha3)
+**Latest native testing build: [Download 0.3.0 Alpha 4 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha4/Once_Human_Timers_0.3.0-alpha4_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha4)
 
 
 | Channel | For | Download |
@@ -20,7 +20,9 @@ The native testing app installs separately from the stable app, so you can keep 
 - Custom countdowns, recurring timers, a counter and saved layouts.
 - Floating timers over other apps, configurable opacity and font size.
 - Sound and notification alerts, including your own MP3.
-- Multiple themes and a custom theme editor.
+- Ten borderless theme presets (including pure-black AMOLED, Terminal, Magenta, Dusty Rose and Blush Pink), with a custom theme editor and individual color resets.
+- Personal dashboard wallpaper with a live preview, brightness, blur, card opacity, Fit/Fill and positioning.
+- Compact list and Grid dashboard styles in Settings → Timers & layouts.
 - No ads, accounts, analytics or tracking by the app. Timers work offline.
 
 ## Install on Android
@@ -46,15 +48,15 @@ Stable builds use their own update channel. Never try to replace the native prev
 
 Please include the app version (shown in About), Android version, device model, steps to reproduce the issue, expected behavior, and relevant screenshots if available. Reports are public and require a GitHub account. Do not include account details, personal information or private screenshots. 
 
-Areas especially useful to test: dark and light themes, changes while dragging sliders, custom theme preview, floating timers, notifications while the screen is off, and the update flow.
+Areas especially useful to test: all ten presets, dark and light themes, live wallpaper and slider adjustments, both compact dashboard styles, custom theme preview, floating timers, notifications while the screen is off, and the update flow.
 
 ## Privacy and permissions
 
-Timer data, themes, layouts and preferences stay on your device. The native app uses internet access only when you manually check for or download updates through GitHub. Help and feedback links open your browser; GitHub handles its own sign-in and privacy practices. The app does not automatically transmit logs, settings or personal information. Exact alarms, notifications, overlays and foreground services support the timer features. Android's install permission is only used for user-approved updates.
+Timer data, themes, layouts and preferences stay on your device. A selected wallpaper is copied privately into the app's local storage; it is not uploaded and requires no gallery or storage permission. The native app uses internet access only when you manually check for or download updates through GitHub. Help and feedback links open your browser; GitHub handles its own sign-in and privacy practices. The app does not automatically transmit logs, settings or personal information. Exact alarms, notifications, overlays and foreground services support the timer features. Android's install permission is only used for user-approved updates.
 
 ## Known limitations
 
-Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Some native theme and layout features are still being refined. The native preview is not a replacement for the established stable installation yet.
+Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Card opacity may be limited to maintain readable timer text against your wallpaper. Native theme and layout features still need real-device testing. The native preview is not a replacement for the established stable installation yet.
 
 ## Disclaimer
 
