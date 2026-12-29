@@ -4,6 +4,9 @@
 
 ## Download
 
+**Latest native testing build: [Download 0.3.0 Alpha 3 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha3/Once_Human_Timers_0.3.0-alpha3_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha3)
+
+
 | Channel | For | Download |
 | --- | --- | --- |
 | Native testing (Alpha/Beta) | Testers who want to try the latest native Android features and report bugs | [Testing releases (marked Pre-release)](https://github.com/CtrlasAltas/once-human-timers-releases/releases) |
