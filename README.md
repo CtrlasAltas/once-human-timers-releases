@@ -4,9 +4,9 @@
 
 ## Download
 
-**Latest native testing build: [Download 0.3.0 Alpha 6 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha6/Once_Human_Timers_0.3.0-alpha6_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha6)
+**Latest native testing build: [Download 0.3.0 Alpha 7 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha7/Once_Human_Timers_0.3.0-alpha7_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha7)
 
-Alpha 6 contains the same app code as Alpha 5 and is an updater verification release. If Alpha 5 is installed, use the app updater first instead of the direct APK.
+Alpha 7 includes updated regional schedules, additional game timers, schedule synchronization, official game news, appearance improvements and stronger APK verification. Install it manually over an existing Alpha 3–6 native preview without uninstalling.
 
 | Channel | For | Download |
 | --- | --- | --- |
@@ -17,7 +17,9 @@ The native testing app installs separately from the stable app, so you can keep 
 
 ## What it does
 
-- Built-in reset timers, including loot, deviation box, daily and weekly resets and the Visional Wheel.
+- Built-in reset timers, including loot, deviation box, daily and weekly resets, medical bags, weekly vendors, Wish Box, Visional Wheel phases and an estimated Visional Season end.
+- EU/NA reset schedules, local or UTC display, and manual schedule refresh from published announcement metadata.
+- Official game news from the publisher website and Steam, with search, filters, saved articles, local unread state and optional news notifications (off by default). Full articles open on their original publisher pages.
 - Custom countdowns, recurring timers, a counter and saved layouts.
 - Floating timers over other apps, configurable opacity and font size.
 - Sound and notification alerts, including your own MP3.
@@ -39,9 +41,9 @@ Only download the APK from this official repository. Android may show a sideload
 
 ## Update the app
 
-**Alpha 3 and Alpha 4 users:** install Alpha 6 manually over your existing native preview (without uninstalling) if the earlier updater stalls at 100%.
+**Alpha 3–6 users:** install Alpha 7 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
 
-From native Alpha 5 onward, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Select Download update, wait for the separate verification stage, then select Install update and approve Android's installer. If installation permission is missing, use Allow app updates or Settings → Android setup → Install app updates. Return to About; the verified APK will be retained and rechecked before installation. The app verifies the APK's package, version, official signing certificate and GitHub checksum when provided. You can always download the APK manually via Releases and install it over the previous version of the same channel without uninstalling.
+For subsequent native testing updates, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Select Download update, wait for the separate verification stage, then select Install update and approve Android's installer. If installation permission is missing, use Allow app updates or Settings → Android setup → Install app updates. Return to About; the verified APK will be retained and rechecked before installation. The app verifies the APK's package, version, official signing certificate and GitHub checksum when provided. You can always download the APK manually via Releases and install it over the previous version of the same channel without uninstalling.
 
 Stable builds use their own update channel. Never try to replace the native preview with the stable APK. The app does not check for updates automatically or install silently.
 
@@ -55,14 +57,14 @@ Areas especially useful to test: all eleven presets, dark and light themes, live
 
 ## Privacy and permissions
 
-Timer data, themes, layouts and preferences stay on your device. A selected wallpaper is copied privately into the app's local storage; it is not uploaded and requires no gallery or storage permission. The native app uses internet access only when you manually check for or download updates through GitHub. Help and feedback links open your browser; GitHub handles its own sign-in and privacy practices. The app does not automatically transmit logs, settings or personal information. Exact alarms, notifications, overlays and foreground services support the timer features. Android's install permission is only used for user-approved updates.
+Timer data, themes, layouts and preferences stay on your device. A selected wallpaper is copied privately into the app's local storage; it is not uploaded and requires no gallery or storage permission. The native app uses internet access for app update checks/downloads, manual schedule refresh, news refresh when the news screen is opened or refreshed, and optional background news notifications (off by default). Full articles, help and feedback open the original external sites, which have their own privacy practices. The app does not automatically transmit logs, settings or personal information. Exact alarms, notifications, overlays and foreground services support the timer features. Android's install permission is only used for user-approved updates.
 
 ## Known limitations
 
-Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The revised in-app update flow still needs end-to-end testing on a physical Android device using the Alpha 5 to Alpha 6 upgrade. Native theme and layout features still need real-device testing. The native preview is not a replacement for the established stable installation yet.
+Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The revised in-app update flow still needs an end-to-end test on a physical Android device using a future native preview release. Live news, schedule refresh and optional news notifications also need physical-device testing. Season end and unconfirmed maintenance-end dates are estimates. Native theme and layout features still need real-device testing. The native preview is not a replacement for the established stable installation yet.
 
 ## Disclaimer
 
 This is an unofficial fan-made companion, not affiliated with or endorsed by Once Human or its publisher. It does not modify the game or interact with game files or accounts.
 
-This public repository is for APK distribution, release notes, installation instructions and feedback only. Application source code is maintained in a separate private repository.
+This public repository is for APK distribution, release notes, installation instructions, feedback and official-announcement schedule metadata. Application source code is maintained in a separate private repository.
