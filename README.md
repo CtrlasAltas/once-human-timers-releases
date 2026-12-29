@@ -4,8 +4,9 @@
 
 ## Download
 
-**Latest native testing build: [Download 0.3.0 Alpha 5 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha5/Once_Human_Timers_0.3.0-alpha5_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha5)
+**Latest native testing build: [Download 0.3.0 Alpha 6 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha6/Once_Human_Timers_0.3.0-alpha6_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha6)
 
+Alpha 6 contains the same app code as Alpha 5 and is an updater verification release. If Alpha 5 is installed, use the app updater first instead of the direct APK.
 
 | Channel | For | Download |
 | --- | --- | --- |
@@ -38,7 +39,7 @@ Only download the APK from this official repository. Android may show a sideload
 
 ## Update the app
 
-**Alpha 3 and Alpha 4 users:** install Alpha 5 manually over your existing native preview (without uninstalling) if the earlier updater stalls at 100%.
+**Alpha 3 and Alpha 4 users:** install Alpha 6 manually over your existing native preview (without uninstalling) if the earlier updater stalls at 100%.
 
 From native Alpha 5 onward, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Select Download update, wait for the separate verification stage, then select Install update and approve Android's installer. If installation permission is missing, use Allow app updates or Settings → Android setup → Install app updates. Return to About; the verified APK will be retained and rechecked before installation. The app verifies the APK's package, version, official signing certificate and GitHub checksum when provided. You can always download the APK manually via Releases and install it over the previous version of the same channel without uninstalling.
 
@@ -58,7 +59,7 @@ Timer data, themes, layouts and preferences stay on your device. A selected wall
 
 ## Known limitations
 
-Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The revised in-app update flow still needs end-to-end testing on a physical Android device with a subsequent release. Native theme and layout features still need real-device testing. The native preview is not a replacement for the established stable installation yet.
+Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The revised in-app update flow still needs end-to-end testing on a physical Android device using the Alpha 5 to Alpha 6 upgrade. Native theme and layout features still need real-device testing. The native preview is not a replacement for the established stable installation yet.
 
 ## Disclaimer
 
