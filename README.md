@@ -57,7 +57,7 @@ Please include the app version (shown in About), Android version, device model, 
 
 We are currently in **Alpha**. Alpha is for feature development and refinement; beta starts when the core app is feature-complete and reliable on physical devices, with no known critical bugs. Stable release comes after public beta and verified migration from the original stable app.
 
-The same checklist is available in **Settings → About → Development & testing**. Testers can tick individual items locally for their installed version; this does not change this project-wide checklist or upload results. Please report problems through GitHub issues with version, phone model, Android version and steps to reproduce.
+The same checklist is available in **Settings → About → Development & testing**. Testers can tick individual items locally for their installed version; this does not change this project-wide checklist or upload results. Project results below reflect the Alpha 9 phone test, not the personal checkboxes. Please report problems through GitHub issues with version, phone model, Android version and steps to reproduce.
 
 ### Confirmed milestones
 - [x] Native Android migration
@@ -67,30 +67,32 @@ The same checklist is available in **Settings → About → Development & testin
 
 ### Beta readiness
 
+**Project progress: 12/17 tests confirmed on a physical Android device in Alpha 9 (71%).** This records actual project testing, not certification for every Android device. New builds require regression testing; the remaining unchecked items must be verified before beta.
+
 **Interface & appearance**
 - [ ] Finalized application interface and settings navigation
-- [ ] Portrait and landscape grid layouts
-- [ ] Themes, custom colors and wallpaper
-- [ ] Live sliders and independent floating-window opacity
+- [x] Portrait and landscape grid layouts
+- [x] Themes, custom colors and wallpaper
+- [x] Live sliders and independent floating-window opacity
 
 **Timer reliability**
 - [ ] Automatic Visional Wheel phase switching
-- [ ] Background alerts and locked-screen notifications
-- [ ] Timer recovery after device restart
-- [ ] Custom and recurring timers
-- [ ] Floating timers over other apps
-- [ ] EU/NA reset calculations and local/UTC display
+- [x] Background alerts and locked-screen notifications
+- [x] Timer recovery after device restart
+- [x] Custom and recurring timers
+- [x] Floating timers over other apps
+- [x] EU/NA reset calculations and local/UTC display
 
 **Settings & persistence**
 - [ ] Saved layouts, timer order and visibility
-- [ ] Preferences and timer state retained after restart/update
+- [x] Preferences and timer state retained after restart/update
 - [ ] Custom alert sounds and per-layout alert switches
 
 **Connectivity & privacy**
-- [ ] Full offline timer functionality
+- [x] Full offline timer functionality
 - [ ] Schedule sync and connection failure handling
-- [ ] Official news refresh
-- [ ] Bookmark persistence
+- [x] Official news refresh
+- [x] Bookmark persistence
 
 **Project gate:** no known critical bugs before beta. Automated tests and APK signing checks do not replace physical-device testing.
 
