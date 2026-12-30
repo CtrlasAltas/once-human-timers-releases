@@ -157,17 +157,28 @@ These are tester-reported results for one device, not a certification of all And
 - [x] Remove confirmed Beta 4 categories from the in-app personal checklist.
 - [x] Release build and all 43 automated tests passed; signed APK verified, including matching permanent certificate, widget service/manifest, identical permission list, license assets and R8 protection. Published as a prerelease.
 
+### Confirmed Beta 5 device testing
+
+- [x] Widget countdowns with app closed, screen off/on and after reboot.
+- [x] Live widget service notification, battery behavior and disable/enable.
+- Widget minimum resizing and background news notifications failed on the project phone; Beta 6 is addressing both.
+
+### Beta 6 work in progress
+
+- [ ] Verify one-cell widget sizing on the project launcher; re-add a widget if host metadata is cached.
+- [ ] Verify always-visible progress bars on every dashboard countdown in compact and grid layouts; retain controls and Counter unchanged.
+- [ ] Verify red waiting / green active Visional Wheel progress and per-theme colors.
+- [ ] Verify News settings background updates toggle, selectable interval and background notification delivery without opening news.
+
 ### Beta testing checklist
 
 - [ ] Install and run on different Android versions and devices.
-- [ ] Widget countdowns with app closed, screen off/on and after reboot.
 - [ ] Widget resizing to the minimum launcher size, zero padding, text size and corner radius.
 - [ ] Widget progress, pause/repeat, layout switching, independent styles and deletion.
 - [ ] Widget appearance backup and restore, including earlier backups.
-- [ ] Live widget service notification, battery behavior and disable/enable.
 - [ ] Public tester feedback and critical bug review.
 
-**Deferred, optional:** background game news notification when a new article appears. This test has not passed yet and does not block the public beta. No personal results are transmitted automatically.
+**Background news notification:** failed on Beta 5. Retest on Beta 6 after a new official article appears; feature remains opt-in. No personal results are transmitted automatically.
 
 ### Stable release requirements
 - [ ] Successful public beta testing
@@ -181,7 +192,7 @@ Timer data, themes, layouts, widget designs and preferences stay on your device.
 
 ## Known limitations
 
-Native Beta 5 has passed 43 automated tests, build, package, widget manifest, permissions, license asset, obfuscation and signing checks. Beta 4's six core regression categories passed on the project phone; broader device compatibility and Beta 5 widget behavior still require physical testing. Device-specific battery restrictions may stop the live service; launcher placement/removal and smallest widget dimensions are controlled by Android. Progress redraws are less frequent than the countdown text updates. Existing widgets may need re-adding to refresh launcher sizing metadata. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates.
+Native Beta 5 has passed 43 automated tests, build, package, widget manifest, permissions, license asset, obfuscation and signing checks. Beta 4's six core regression categories passed on the project phone; broader device compatibility and Beta 5 widget behavior still require physical testing. Device-specific battery restrictions may stop the live service; launcher placement/removal and smallest widget dimensions are controlled by Android. Progress redraws are less frequent than the countdown text updates. Existing widgets may need re-adding to refresh launcher sizing metadata. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. Optional background news notifications failed on the project phone in Beta 5; a fix is in development. Season end and unconfirmed maintenance-end dates are estimates.
 
 ## License
 
