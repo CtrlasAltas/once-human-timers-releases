@@ -4,9 +4,9 @@
 
 ## Download
 
-**Latest native testing build: [Download 0.3.0 Alpha 9 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha9/Once_Human_Timers_0.3.0-alpha9_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha9)
+**Latest native testing build: [Download 0.3.0 Alpha 10 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha10/Once_Human_Timers_0.3.0-alpha10_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha10)
 
-Alpha 9 refines the portrait grid, consolidates timer settings, simplifies alerts, removes the experimental X integration, and adds a development/testing checklist. The Alpha 7 → Alpha 8 in-app updater was confirmed on a physical Android phone. Alpha 8 users can update from Settings → About or manually install the signed APK without uninstalling.
+Alpha 10 refines custom timer cards with six compact icon controls and square grid layout, places newly created custom timers below the clock, clarifies Android setup rechecking, and records the project’s 12/17 Alpha 9 physical-device tests. The in-app updater has been confirmed on a physical Android phone. Alpha 9 users can update from Settings → About or manually install the signed APK without uninstalling.
 
 | Channel | For | Download |
 | --- | --- | --- |
@@ -20,12 +20,12 @@ The native testing app installs separately from the stable app, so you can keep 
 - Built-in reset timers, including loot, deviation box, daily and weekly resets, medical bags, weekly vendors, Wish Box, Visional Wheel phases and an estimated Visional Season end.
 - Global EU/NA reset schedules, local or UTC display, and manual schedule refresh from published announcement metadata.
 - Official game news from the publisher website, categorized updates, fixes and developer news, private local bookmarks, unread state, and optional news notifications (off by default). Full articles open on their original publisher pages. Articles open by tapping their titles.
-- Custom countdowns, recurring timers, a renameable counter and saved layouts.
+- Custom countdowns, recurring timers, a renameable counter and saved layouts. New custom timers appear below the clock; existing saved order is retained. Countdown actions use compact icons in both dashboard styles.
 - Floating timers over other apps, configurable opacity and font size.
 - Per-layout sound and popup notification switches and alert timing; shared alert volume and custom MP3.
 - Eleven borderless theme presets (including pure-black AMOLED, Terminal, Ember, Magenta, Dusty Rose and Blush Pink), arranged by color, with a custom theme editor and individual color resets.
 - Personal dashboard wallpaper with a live preview, brightness, blur, unrestricted 0–100% card opacity, Fit/Fill and positioning.
-- Compact list and two-column Grid dashboard styles in Settings → Timers & layouts, including portrait orientation.
+- Compact list and two-column Grid dashboard styles (including square custom timer cards) in Settings → Timers & layouts, including portrait orientation.
 - No ads, accounts, analytics or tracking by the app. Timers work offline.
 
 ## Install on Android
@@ -41,7 +41,7 @@ Only download the APK from this official repository. Android may show a sideload
 
 ## Update the app
 
-**Alpha 3–6 users:** install Alpha 9 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
+**Alpha 3–6 users:** install Alpha 10 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
 
 For subsequent native testing updates, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Select Download update, wait for the separate verification stage, then select Install update and approve Android's installer. If installation permission is missing, use Allow app updates or Settings → Android setup → Install app updates. Return to About; the verified APK will be retained and rechecked before installation. The app verifies the APK's package, version, official signing certificate and GitHub checksum when provided. You can always download the APK manually via Releases and install it over the previous version of the same channel without uninstalling.
 
@@ -108,7 +108,7 @@ Timer data, themes, layouts and preferences stay on your device. A selected wall
 
 ## Known limitations
 
-Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The Alpha 7 → Alpha 8 in-app update was tested successfully on a physical Android phone; subsequent updates and other devices still need regression testing. Live news, schedule refresh and optional news notifications also need physical-device testing. Season end and unconfirmed maintenance-end dates are estimates. Native theme and layout features still need real-device testing. The native preview is not a replacement for the established stable installation yet.
+Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater and 12 beta-readiness items were confirmed on a physical Android phone by Alpha 9; Alpha 10 and other devices still need regression testing. In particular, six controls share one row in square custom countdown cards, so small-screen touch comfort needs inspection. Schedule refresh and optional news notifications also need physical-device testing. Season end and unconfirmed maintenance-end dates are estimates. The native preview is not a replacement for the established stable installation yet.
 
 ## Disclaimer
 
