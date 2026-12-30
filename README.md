@@ -119,6 +119,10 @@ Timer data, themes, layouts and preferences stay on your device. A selected wall
 
 Native Beta 1 has not yet been verified across different Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need broader testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater was verified from Alpha 7 to Alpha 8 and Alpha readiness tests are complete, but Beta 1 installation and upgrade are pending physical-device verification. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates.
 
+## License
+
+Copyright © 2026 Aevryn. All rights reserved. Once Human Timers is free to use and proprietary (closed source). See the [software license](LICENSE) for permitted use and restrictions. You are welcome to share official download links and show the app in screenshots, reviews, videos and streams. Unauthorized redistribution, repackaging and reuse of proprietary project code or assets are not permitted, subject to applicable law. Third-party licenses and publisher rights remain unaffected.
+
 ## Disclaimer
 
 This is an unofficial fan-made companion, not affiliated with or endorsed by Once Human or its publisher. It does not modify the game or interact with game files or accounts.
