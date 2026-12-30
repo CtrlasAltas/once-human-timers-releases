@@ -4,9 +4,9 @@
 
 ## Download
 
-**Latest native beta: [Download 0.3.0 Beta 2 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-beta2/Once_Human_Timers_0.3.0-beta2_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-beta2)
+**Latest native beta: [Download 0.3.0 Beta 3 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-beta3/Once_Human_Timers_0.3.0-beta3_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-beta3)
 
-Beta 2 continues public testing after the 17 Alpha readiness tests passed on a physical Android device. It adds explicit UTC labels, a proprietary freeware license, offline third-party notices, and R8 code obfuscation. The native package, permanent signing certificate and Android permissions are unchanged. Existing native preview users can update from Settings → About or manually install the signed APK without uninstalling. Please report installation or compatibility problems.
+Beta 3 continues public testing after the 17 Alpha readiness tests passed on a physical Android device. It adds lightweight configuration backups, a combined counter editor and improved settings navigation. Explicit UTC labels, proprietary freeware licensing, offline third-party notices and R8 code obfuscation are retained. The native package, permanent signing certificate and Android permissions are unchanged. Existing native preview users can update from Settings → About or manually install the signed APK without uninstalling. Please report installation or compatibility problems.
 
 **The native Kotlin beta is the only recommended download for new users.** Earlier native preview builds are available in the [release history](https://github.com/CtrlasAltas/once-human-timers-releases/releases); use the current Beta for testing.
 
@@ -17,12 +17,13 @@ Testing builds may contain bugs. The native beta supports in-place updates withi
 - Built-in reset timers, including loot, deviation box, daily and weekly resets, medical bags, weekly vendors, Wish Box, Visional Wheel phases and an estimated Visional Season end.
 - Global EU/NA reset schedules, local or UTC display, and manual schedule refresh from published announcement metadata.
 - Official game news from the publisher website, categorized updates, fixes and developer news, private local bookmarks, unread state, and optional news notifications (off by default). Full articles open on their original publisher pages. Articles open by tapping their titles.
-- Custom countdowns, recurring timers, a renameable counter and saved layouts. New custom timers appear below the clock; existing saved order is retained. Countdown actions use compact icons in both dashboard styles.
+- Custom countdowns, recurring timers, a counter with a combined name/value editor and saved layouts. New custom timers appear below the clock; existing saved order is retained. Countdown actions use compact icons in both dashboard styles.
 - Floating timers over other apps, configurable opacity and font size.
 - Per-layout sound and popup notification switches and alert timing; shared alert volume and custom MP3.
 - Eleven borderless theme presets (including pure-black AMOLED, Terminal, Ember, Magenta, Dusty Rose and Blush Pink), arranged by color, with a custom theme editor and individual color resets.
 - Personal dashboard wallpaper with a live preview, brightness, blur, unrestricted 0–100% card opacity, Fit/Fill and positioning.
-- Compact list and two-column Grid dashboard styles (including square custom timer cards) in Settings → Timers & layouts, including portrait orientation.
+- Compact list and two-column Grid dashboard styles (including square custom timer cards) in Settings → Appearance, including portrait orientation.
+- Offline configuration backup and restore, using a single compressed `.ohtbackup` file without duplicating wallpaper or MP3 media.
 - No ads, accounts, analytics or tracking by the app. Timers work offline.
 
 ## Install on Android
@@ -38,11 +39,20 @@ Only download the APK from this official repository. Android may show a sideload
 
 ## Update the app
 
-**Alpha 3–6 users:** install Beta 2 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
+**Alpha 3–6 users:** install Beta 3 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
 
 For subsequent native testing updates, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Select Download update, wait for the separate verification stage, then select Install update and approve Android's installer. If installation permission is missing, use Allow app updates or Settings → Android setup → Install app updates. Return to About; the verified APK will be retained and rechecked before installation. The app verifies the APK's package, version, official signing certificate and GitHub checksum when provided. You can always download the APK manually via Releases and install it over the previous version of the same channel without uninstalling.
 
 The app does not check for updates automatically or install silently.
+
+## Backup & restore
+
+Open **Settings → About → Backup & restore**. Create a backup, choose where to save the `.ohtbackup` file with Android's file picker, and keep it somewhere safe. Restore opens the file picker, validates the selected backup, and asks for confirmation before replacing your existing configuration; it does not merge settings.
+
+- Includes custom timer definitions, timer order and visibility, saved layouts, counter names and values, global settings, themes, wallpaper adjustments, alert preferences, bookmarks and news notification preferences.
+- Excludes running countdown progress, absolute custom date targets, old alarm history, cached news/update downloads, Android permission grants, wallpaper image bytes and MP3 bytes. Restored duration timers are stopped, custom date targets must be set again, Visional Wheel resets and built-in timers use current schedules. Android permissions are checked separately.
+- Media references and checksums enable reuse of matching accessible original files or matching private copies. If media is missing or inaccessible, the default wallpaper or sound is used, adjustments are retained and the app reports the fallback. Media chosen before Beta 3 may need to be reselected once to record the original document reference; Android may require reselection after reinstall or on another device.
+- Backups are versioned, compressed and checksummed. Corrupt or unsupported files are rejected before configuration is changed. No additional storage permission, internet access or automatic cloud upload is required. Backups can contain filenames, bookmarks and preferences; keep them private.
 
 ## Feedback & testing
 
@@ -93,17 +103,15 @@ We are currently in **Beta**. Alpha development and the 17 core physical-device 
 
 **Alpha exit:** all 17 readiness tests passed; no known blocking bugs reported. Automated tests and APK signing checks do not replace physical-device testing.
 
-### Next release — 0.3.0 Beta 3 (planned)
+### Beta 3 — implementation and verification
 
-- [ ] Settings → About: remove references to the discontinued 0.2.7 app. Replace the old stable migration requirement with “Verified update compatibility and data preservation” and review the rest of About for outdated references.
-- [ ] Settings → Appearance: move Dashboard style (Compact list / Two-column grid) from Settings → Timers & layouts to the top of Appearance, before themes. Preserve the selected dashboard style and remove the duplicate control from Timers & layouts.
-- [ ] Settings → About: add **Backup & restore** immediately below the app identity/version and above App updates, with Create backup and Restore backup actions. Export all persistent user configuration, custom timer definitions (not live countdown states), counter names and values, layouts, themes, wallpaper adjustments, alert preferences, bookmarks and global settings into one compact, versioned `.ohtbackup` file using Android's native file picker.
-- [ ] Exclude live countdown progress, stale reset/schedule timestamps, previously fired notifications, cached news/update downloads and Android permission grants. Restore custom countdowns stopped, preserve their definitions, and calculate current built-in schedules. Keep backups lightweight: do not embed wallpaper images or custom MP3 files. Save their filenames, document references and checksums; restore matching accessible media or existing matching app-private copies, otherwise revert to the default wallpaper and alert sound. Retain associated preferences, report missing/inaccessible media, and allow reselection. Do not scan unrelated files or request broad storage access.
-- [ ] Validate compatible backups before applying them; confirm before replacing (not merging) existing settings, reject corrupt/incompatible files without changing current configuration, avoid partial restores, and reschedule timers and alerts after a successful restore. Keep backup and restore offline with no automatic cloud uploads or additional storage permissions.
-- [ ] Counter: reuse the existing outlined pencil icon in both dashboard styles to open one themed Edit counter dialog with name and numeric value, Save and Cancel. Retain increment, decrement and reset; preserve existing numeric limits and per-layout values. Validate input and test compact controls in portrait and landscape.
-- [ ] Verify the planned changes on a physical Android device, including backup/restore with accessible and missing media, timer and alert rescheduling, and update the user guide to match the new settings navigation.
-
-These changes are planned for the next release, not included in Beta 2. Beta 2 remains the current public testing build.
+- [x] Remove obsolete migration requirements from About.
+- [x] Move Dashboard style to the top of Appearance, preserving existing preferences.
+- [x] Add Backup & restore above App updates: one lightweight configuration-only file; media references rather than duplicate images or MP3 files.
+- [x] Validate backup version, checksum and contents; require replacement confirmation; restore timer definitions without live countdown progress; reschedule alarms and use default media if references cannot be restored.
+- [x] Combine counter name and numeric value editing through the existing pencil icon, preserving its other controls.
+- [x] Automated build and 32 tests passed; signed APK verified, including matching official certificate, unchanged permissions, license assets and R8 protection.
+- [ ] Physical-device verification of Beta 3, including update installation, backup and restore, media fallback, counter editing, timer rescheduling and layout regression tests.
 
 ### Beta testing checklist
 
@@ -114,6 +122,7 @@ These changes are planned for the next release, not included in Beta 2. Beta 2 r
 - [ ] Compact and grid layouts, themes, wallpaper and font scaling
 - [ ] Offline timers, schedule sync failure, news and bookmarks
 - [ ] Public tester feedback and critical bug review
+- [ ] Backup and restore, media fallback, and combined counter editor
 
 **Deferred, optional:** background game news notification when a new article appears. This test has not passed yet and does not block the public beta. No personal results are transmitted automatically.
 
@@ -125,15 +134,15 @@ These changes are planned for the next release, not included in Beta 2. Beta 2 r
 
 ## Privacy and permissions
 
-Timer data, themes, layouts and preferences stay on your device. A selected wallpaper is copied privately into the app's local storage; it is not uploaded and requires no gallery or storage permission. The native app uses internet access for app update checks/downloads, manual schedule refresh, news refresh when the news screen is opened or refreshed, and optional background news notifications (off by default). Full articles, help and feedback open the original external sites, which have their own privacy practices. Local bookmarks and personal testing checklist results remain on the device. The app does not automatically transmit logs, settings or personal information. Exact alarms, notifications, overlays and foreground services support the timer features. Android's install permission is only used for user-approved updates.
+Timer data, themes, layouts and preferences stay on your device. A selected wallpaper is copied privately into the app's local storage; it is not uploaded and requires no gallery or storage permission. The native app uses internet access for app update checks/downloads, manual schedule refresh, news refresh when the news screen is opened or refreshed, and optional background news notifications (off by default). Full articles, help and feedback open the original external sites, which have their own privacy practices. Local bookmarks and personal testing checklist results remain on the device. Configuration backup files are created only at your request and saved to the location you choose; media contents are excluded. The app does not automatically transmit logs, settings or personal information. Exact alarms, notifications, overlays and foreground services support the timer features. Android's install permission is only used for user-approved updates.
 
 ## Known limitations
 
-Native Beta 2 has passed automated build, package, permission, license asset, obfuscation and signing checks, but has not yet been verified across different Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need broader testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater was verified from Alpha 7 to Alpha 8 and Alpha readiness tests are complete, but Beta 2 installation and upgrade are pending physical-device verification. Please also verify timer, alert, overlay, settings and news behavior after installing the obfuscated APK. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates.
+Native Beta 3 has passed 32 automated tests, build, package, permission, license asset, obfuscation and signing checks, but has not yet been verified across different Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need broader testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater was verified from Alpha 7 to Alpha 8 and Alpha readiness tests are complete, but Beta 3 installation and upgrade are pending physical-device verification. Please also verify timer, alert, overlay, settings and news behavior after installing the obfuscated APK. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates.
 
 ## License
 
-Copyright © 2026 Aevryn. All rights reserved. Once Human Timers is free to use and proprietary (closed source). See the [software license](LICENSE) for permitted use and restrictions. You are welcome to share official download links and show the app in screenshots, reviews, videos and streams. Unauthorized redistribution, repackaging and reuse of proprietary project code or assets are not permitted, subject to applicable law. Third-party licenses and publisher rights remain unaffected. The exact [Beta 2 runtime dependency licenses and notices](THIRD_PARTY_NOTICES.txt) are also bundled offline in Settings → About.
+Copyright © 2026 Aevryn. All rights reserved. Once Human Timers is free to use and proprietary (closed source). See the [software license](LICENSE) for permitted use and restrictions. You are welcome to share official download links and show the app in screenshots, reviews, videos and streams. Unauthorized redistribution, repackaging and reuse of proprietary project code or assets are not permitted, subject to applicable law. Third-party licenses and publisher rights remain unaffected. The exact [Beta 3 runtime dependency licenses and notices](THIRD_PARTY_NOTICES.txt) are also bundled offline in Settings → About.
 
 ## Disclaimer
 
