@@ -121,7 +121,7 @@ We are currently in **Beta**. Alpha development and the 17 core physical-device 
 - [x] Validate backup version, checksum and contents; require replacement confirmation; restore timer definitions without live countdown progress; reschedule alarms and use default media if references cannot be restored.
 - [x] Combine counter name and numeric value editing through the existing pencil icon, preserving its other controls.
 - [x] Automated build and 32 tests passed; signed APK verified, including matching official certificate, unchanged permissions, license assets and R8 protection.
-- [ ] Physical-device verification of Beta 3, including update installation, backup and restore, media fallback, counter editing, timer rescheduling and layout regression tests.
+- [x] Later Beta 4 physical-device testing confirmed update installation, backup and restore, timer/alert/saved-layout regression tests. Broader compatibility testing remains open.
 
 ### Beta 4 — Android home screen widgets implementation and verification
 
@@ -134,19 +134,36 @@ We are currently in **Beta**. Alpha development and the 17 core physical-device 
 - [x] Use battery-conscious native countdown and coalesced widget refreshes; no new permissions, continuous service or tracking.
 - [x] Extend configuration backups to portable widget designs; keep Beta 3 backup compatibility, omit launcher IDs, positions and live countdowns.
 - [x] Release build and all 39 automated tests passed; signed APK verified, including matching permanent certificate, widget manifest, unchanged permissions, license assets and R8 protection.
-- [ ] Physical-device verification of Beta 4: installation/update, launcher placement, multiple instances, tap-to-customize, independent appearance, resize, timer transitions, hidden timers/layout switching, deletion, restart, backup restoration and battery behavior.
+- [x] Physical-device inspection identified countdown freezing for all home screen widgets outside the app/editor, limited minimum resize dimensions and overly sharp corners. These issues are the focus of Beta 5.
+
+### Confirmed Beta 4 regression testing (project phone)
+
+- [x] In-app update from an earlier native preview.
+- [x] Compact and grid layouts and themes.
+- [x] Offline timers, schedule sync failure, news and bookmarks.
+- [x] Timer, alert, floating-window and saved-layout regression tests.
+- [x] Alerts in deep sleep, battery saving, lock screen and after reboot.
+- [x] Backup and restore.
+
+These are tester-reported results for one device, not a certification of all Android devices.
+
+### Beta 5 — widget reliability and sizing
+
+- [x] Implement native compatibility service for live countdown text updates, including day-based timers, with a silent ongoing Android notification and no screen-off ticking or new permissions.
+- [x] Allow the smallest launcher-supported dimensions, 0 dp padding, expanded text-size controls and adjustable rounded corners (live preview).
+- [x] Preserve new style options in configuration backup format 3, retaining formats 1 and 2.
+- [x] Remove confirmed Beta 4 categories from the in-app personal checklist.
+- [ ] Verify automated release build, unit tests and APK signing before publishing Beta 5.
 
 ### Beta testing checklist
 
-- [ ] Install and run on different Android versions and devices
-- [ ] In-app update from an earlier native preview, preserving timers and preferences
-- [ ] Timer, alert, floating-window and saved-layout regression tests
-- [ ] Alerts in deep sleep, battery saving, lock screen and after reboot
-- [ ] Compact and grid layouts, themes, wallpaper and font scaling
-- [ ] Offline timers, schedule sync failure, news and bookmarks
-- [ ] Public tester feedback and critical bug review
-- [ ] Backup and restore, media fallback, and combined counter editor
-- [ ] Home screen widgets, independent styles, timer controls, resizing and backup restoration
+- [ ] Install and run on different Android versions and devices.
+- [ ] Widget countdowns with app closed, screen off/on and after reboot.
+- [ ] Widget resizing to the minimum launcher size, zero padding, text size and corner radius.
+- [ ] Widget progress, pause/repeat, layout switching, independent styles and deletion.
+- [ ] Widget appearance backup and restore, including earlier backups.
+- [ ] Live widget service notification, battery behavior and disable/enable.
+- [ ] Public tester feedback and critical bug review.
 
 **Deferred, optional:** background game news notification when a new article appears. This test has not passed yet and does not block the public beta. No personal results are transmitted automatically.
 
