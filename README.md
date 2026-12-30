@@ -4,9 +4,9 @@
 
 ## Download
 
-**Latest native testing build: [Download 0.3.0 Alpha 10 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha10/Once_Human_Timers_0.3.0-alpha10_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha10)
+**Latest native testing build: [Download 0.3.0 Alpha 11 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha11/Once_Human_Timers_0.3.0-alpha11_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha11)
 
-Alpha 10 refines custom timer cards with six compact icon controls and square grid layout, places newly created custom timers below the clock, clarifies Android setup rechecking, and records the project’s 12/17 Alpha 9 physical-device tests. The in-app updater has been confirmed on a physical Android phone. Alpha 9 users can update from Settings → About or manually install the signed APK without uninstalling.
+Alpha 11 addresses the temporary Android setup panel during recurring-timer startup, moves news bookmarks to the header, enlarges category buttons, simplifies the beta-readiness checklist to the five outstanding tests and prevents the Counter title from splitting mid-word. The custom timer controls were approved on a physical phone in Alpha 10 and remain unchanged. Alpha 10 users can update from Settings → About or manually install the signed APK without uninstalling.
 
 | Channel | For | Download |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ Only download the APK from this official repository. Android may show a sideload
 
 ## Update the app
 
-**Alpha 3–6 users:** install Alpha 10 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
+**Alpha 3–6 users:** install Alpha 11 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
 
 For subsequent native testing updates, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Select Download update, wait for the separate verification stage, then select Install update and approve Android's installer. If installation permission is missing, use Allow app updates or Settings → Android setup → Install app updates. Return to About; the verified APK will be retained and rechecked before installation. The app verifies the APK's package, version, official signing certificate and GitHub checksum when provided. You can always download the APK manually via Releases and install it over the previous version of the same channel without uninstalling.
 
@@ -57,7 +57,7 @@ Please include the app version (shown in About), Android version, device model, 
 
 We are currently in **Alpha**. Alpha is for feature development and refinement; beta starts when the core app is feature-complete and reliable on physical devices, with no known critical bugs. Stable release comes after public beta and verified migration from the original stable app.
 
-The same checklist is available in **Settings → About → Development & testing**. Testers can tick individual items locally for their installed version; this does not change this project-wide checklist or upload results. Project results below reflect the Alpha 9 phone test, not the personal checkboxes. Please report problems through GitHub issues with version, phone model, Android version and steps to reproduce.
+**Settings → About → Development & testing** displays the project total and only the five outstanding beta tests. Testers can tick individual items locally for their installed version; this does not change this project-wide checklist or upload results. The complete project testing history remains below. Please report problems through GitHub issues with version, phone model, Android version and steps to reproduce.
 
 ### Confirmed milestones
 - [x] Native Android migration
@@ -67,7 +67,7 @@ The same checklist is available in **Settings → About → Development & testin
 
 ### Beta readiness
 
-**Project progress: 12/17 tests confirmed on a physical Android device in Alpha 9 (71%).** This records actual project testing, not certification for every Android device. New builds require regression testing; the remaining unchecked items must be verified before beta.
+**Project progress: 12/17 tests confirmed on a physical Android device in Alpha 9 (71%).** This records actual project testing, not certification for every Android device. In Alpha 10, the custom countdown controls, icon sizing and grid ergonomics were approved by the project tester. A transient Android setup panel during short recurring timer startup was reported; Alpha 11 implements a targeted fix, pending physical-device verification. New builds require regression testing; the remaining unchecked items must be verified before beta.
 
 **Interface & appearance**
 - [ ] Finalized application interface and settings navigation
@@ -108,7 +108,7 @@ Timer data, themes, layouts and preferences stay on your device. A selected wall
 
 ## Known limitations
 
-Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater and 12 beta-readiness items were confirmed on a physical Android phone by Alpha 9; Alpha 10 and other devices still need regression testing. In particular, six controls share one row in square custom countdown cards, so small-screen touch comfort needs inspection. Schedule refresh and optional news notifications also need physical-device testing. Season end and unconfirmed maintenance-end dates are estimates. The native preview is not a replacement for the established stable installation yet.
+Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater and 12 beta-readiness items were confirmed on a physical Android phone by Alpha 9. The six custom timer controls were approved in Alpha 10; Alpha 11 startup behavior, news navigation and Counter title layout require physical-device regression testing, and other devices still need compatibility testing. Schedule refresh and optional news notifications also need physical-device testing. Season end and unconfirmed maintenance-end dates are estimates. The native preview is not a replacement for the established stable installation yet.
 
 ## Disclaimer
 
