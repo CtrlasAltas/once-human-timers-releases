@@ -4,9 +4,9 @@
 
 ## Download
 
-**Latest native beta: [Download 0.3.0 Beta 1 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-beta1/Once_Human_Timers_0.3.0-beta1_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-beta1)
+**Latest native beta: [Download 0.3.0 Beta 2 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-beta2/Once_Human_Timers_0.3.0-beta2_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-beta2)
 
-Beta 1 begins public testing after all 17 Alpha readiness tests passed on a physical Android device. The native app retains the Alpha 11 features, package and permanent signing certificate. Alpha 11 users can update from Settings → About or manually install the signed APK without uninstalling. Please report installation or compatibility problems.
+Beta 2 continues public testing after the 17 Alpha readiness tests passed on a physical Android device. It adds explicit UTC labels, a proprietary freeware license, offline third-party notices, and R8 code obfuscation. The native package, permanent signing certificate and Android permissions are unchanged. Existing native preview users can update from Settings → About or manually install the signed APK without uninstalling. Please report installation or compatibility problems.
 
 **The native Kotlin beta is the only recommended download for new users.** Earlier native preview builds are available in the [release history](https://github.com/CtrlasAltas/once-human-timers-releases/releases); use the current Beta for testing.
 
@@ -38,7 +38,7 @@ Only download the APK from this official repository. Android may show a sideload
 
 ## Update the app
 
-**Alpha 3–6 users:** install Beta 1 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
+**Alpha 3–6 users:** install Beta 2 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
 
 For subsequent native testing updates, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Select Download update, wait for the separate verification stage, then select Install update and approve Android's installer. If installation permission is missing, use Allow app updates or Settings → Android setup → Install app updates. Return to About; the verified APK will be retained and rechecked before installation. The app verifies the APK's package, version, official signing certificate and GitHub checksum when provided. You can always download the APK manually via Releases and install it over the previous version of the same channel without uninstalling.
 
@@ -96,7 +96,7 @@ We are currently in **Beta**. Alpha development and the 17 core physical-device 
 ### Beta testing checklist
 
 - [ ] Install and run on different Android versions and devices
-- [ ] In-app update from Alpha 11, preserving timers and preferences
+- [ ] In-app update from an earlier native preview, preserving timers and preferences
 - [ ] Timer, alert, floating-window and saved-layout regression tests
 - [ ] Alerts in deep sleep, battery saving, lock screen and after reboot
 - [ ] Compact and grid layouts, themes, wallpaper and font scaling
@@ -117,11 +117,11 @@ Timer data, themes, layouts and preferences stay on your device. A selected wall
 
 ## Known limitations
 
-Native Beta 1 has not yet been verified across different Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need broader testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater was verified from Alpha 7 to Alpha 8 and Alpha readiness tests are complete, but Beta 1 installation and upgrade are pending physical-device verification. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates.
+Native Beta 2 has passed automated build, package, permission, license asset, obfuscation and signing checks, but has not yet been verified across different Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need broader testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater was verified from Alpha 7 to Alpha 8 and Alpha readiness tests are complete, but Beta 2 installation and upgrade are pending physical-device verification. Please also verify timer, alert, overlay, settings and news behavior after installing the obfuscated APK. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates.
 
 ## License
 
-Copyright © 2026 Aevryn. All rights reserved. Once Human Timers is free to use and proprietary (closed source). See the [software license](LICENSE) for permitted use and restrictions. You are welcome to share official download links and show the app in screenshots, reviews, videos and streams. Unauthorized redistribution, repackaging and reuse of proprietary project code or assets are not permitted, subject to applicable law. Third-party licenses and publisher rights remain unaffected.
+Copyright © 2026 Aevryn. All rights reserved. Once Human Timers is free to use and proprietary (closed source). See the [software license](LICENSE) for permitted use and restrictions. You are welcome to share official download links and show the app in screenshots, reviews, videos and streams. Unauthorized redistribution, repackaging and reuse of proprietary project code or assets are not permitted, subject to applicable law. Third-party licenses and publisher rights remain unaffected. The exact [Beta 2 runtime dependency licenses and notices](THIRD_PARTY_NOTICES.txt) are also bundled offline in Settings → About.
 
 ## Disclaimer
 
