@@ -1,6 +1,6 @@
-# Once Human Timers
+# Once Human Timers — Android app
 
-**An independent, unofficial Android companion for Once Human.** A lightweight, offline-first timer app that helps you keep track of game resets, recurring activities and your own countdowns.
+**A free, unofficial Once Human timer app for Android (APK).** Track game reset times, Visional Wheel phases, recurring activities and custom countdowns with offline timers, alerts, floating windows and customizable Android home screen widgets. No ads, accounts, analytics or tracking by the app.
 
 ## Download
 
