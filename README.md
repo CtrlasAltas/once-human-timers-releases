@@ -93,6 +93,14 @@ We are currently in **Beta**. Alpha development and the 17 core physical-device 
 
 **Alpha exit:** all 17 readiness tests passed; no known blocking bugs reported. Automated tests and APK signing checks do not replace physical-device testing.
 
+### Next release — 0.3.0 Beta 3 (planned)
+
+- [ ] Settings → About: remove references to the discontinued 0.2.7 app. Replace the old stable migration requirement with “Verified update compatibility and data preservation” and review the rest of About for outdated references.
+- [ ] Settings → Appearance: move Dashboard style (Compact list / Two-column grid) from Settings → Timers & layouts to the top of Appearance, before themes. Preserve the selected dashboard style and remove the duplicate control from Timers & layouts.
+- [ ] Verify both changes on a physical Android device and update the installation/user guide to match the new settings navigation.
+
+These changes are planned for the next release, not included in Beta 2. Beta 2 remains the current public testing build.
+
 ### Beta testing checklist
 
 - [ ] Install and run on different Android versions and devices
