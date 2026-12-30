@@ -2,6 +2,8 @@
 
 **A free, unofficial Once Human timer app for Android (APK).** Track game reset times, Visional Wheel phases, recurring activities and custom countdowns with offline timers, alerts, floating windows and customizable Android home screen widgets. No ads, accounts, analytics or tracking by the app.
 
+[Visit the project website](https://ctrlasaltas.github.io/once-human-timers-releases/) for the direct APK download, installation guide and feature overview.
+
 ## Download
 
 **Latest native beta: [Download 0.3.0 Beta 5 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-beta5/Once_Human_Timers_0.3.0-beta5_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-beta5)
