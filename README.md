@@ -97,7 +97,10 @@ We are currently in **Beta**. Alpha development and the 17 core physical-device 
 
 - [ ] Settings → About: remove references to the discontinued 0.2.7 app. Replace the old stable migration requirement with “Verified update compatibility and data preservation” and review the rest of About for outdated references.
 - [ ] Settings → Appearance: move Dashboard style (Compact list / Two-column grid) from Settings → Timers & layouts to the top of Appearance, before themes. Preserve the selected dashboard style and remove the duplicate control from Timers & layouts.
-- [ ] Verify both changes on a physical Android device and update the installation/user guide to match the new settings navigation.
+- [ ] Settings → About: add **Backup & restore** immediately below the app identity/version and above App updates, with Create backup and Restore backup actions. Export all persistent user configuration, timers/countdown state, layouts, themes, wallpaper adjustments, alert preferences, bookmarks and global settings into one compact, versioned `.ohtbackup` file using Android's native file picker.
+- [ ] Keep backups lightweight: do not embed wallpaper images or custom MP3 files. Save their filenames, document references and checksums; restore matching accessible media or existing matching app-private copies, otherwise revert to the default wallpaper and alert sound. Retain associated preferences, report missing/inaccessible media, and allow reselection. Do not scan unrelated files or request broad storage access.
+- [ ] Validate compatible backups before applying them; confirm before replacing existing settings, avoid partial restores, and reschedule timers and alerts after a successful restore. Keep backup and restore offline with no automatic cloud uploads or additional storage permissions.
+- [ ] Verify the planned changes on a physical Android device, including backup/restore with accessible and missing media, timer and alert rescheduling, and update the user guide to match the new settings navigation.
 
 These changes are planned for the next release, not included in Beta 2. Beta 2 remains the current public testing build.
 
