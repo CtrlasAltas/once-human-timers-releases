@@ -10,7 +10,7 @@ Beta 1 begins public testing after all 17 Alpha readiness tests passed on a phys
 
 **The native Kotlin beta is the only recommended download for new users.** Earlier native preview builds are available in the [release history](https://github.com/CtrlasAltas/once-human-timers-releases/releases); use the current Beta for testing.
 
-The native beta installs separately from the former Capacitor app (0.2.7). Testing builds may contain bugs. Existing legacy installations remain functional, but their settings are not imported into the beta.
+Testing builds may contain bugs. The native beta supports in-place updates within the native testing channel.
 
 ## What it does
 
@@ -42,7 +42,7 @@ Only download the APK from this official repository. Android may show a sideload
 
 For subsequent native testing updates, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Select Download update, wait for the separate verification stage, then select Install update and approve Android's installer. If installation permission is missing, use Allow app updates or Settings → Android setup → Install app updates. Return to About; the verified APK will be retained and rechecked before installation. The app verifies the APK's package, version, official signing certificate and GitHub checksum when provided. You can always download the APK manually via Releases and install it over the previous version of the same channel without uninstalling.
 
-The former Capacitor app uses a separate package and update channel; it cannot be upgraded directly into the native beta. The app does not check for updates automatically or install silently.
+The app does not check for updates automatically or install silently.
 
 ## Feedback & testing
 
@@ -52,7 +52,7 @@ Please include the app version (shown in About), Android version, device model, 
 
 ## Development & testing
 
-We are currently in **Beta**. Alpha development and the 17 core physical-device readiness tests are complete. Beta focuses on public feedback, Android compatibility and regression testing, before verified migration and a stable release.
+We are currently in **Beta**. Alpha development and the 17 core physical-device readiness tests are complete. Beta focuses on public feedback, Android compatibility and regression testing, before a stable release.
 
 **Settings → About → Development & testing** shows the completed Alpha milestone and a new Beta testing checklist. Testers can tick individual items locally for their installed version; this does not change this project-wide checklist or upload results. Please report problems through GitHub issues with version, phone model, Android version and steps to reproduce.
 
@@ -108,7 +108,7 @@ We are currently in **Beta**. Alpha development and the 17 core physical-device 
 ### Stable release requirements
 - [ ] Successful public beta testing
 - [ ] Android device compatibility testing
-- [ ] Verified migration from stable 0.2.7
+- [ ] Verified update compatibility and data preservation
 - [ ] Resolution of all critical bugs
 
 ## Privacy and permissions
@@ -117,7 +117,7 @@ Timer data, themes, layouts and preferences stay on your device. A selected wall
 
 ## Known limitations
 
-Native Beta 1 has not yet been verified across different Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need broader testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater was verified from Alpha 7 to Alpha 8 and Alpha readiness tests are complete, but Beta 1 installation and upgrade are pending physical-device verification. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates. Migration from the former 0.2.7 app remains a prerequisite for the future native stable release.
+Native Beta 1 has not yet been verified across different Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need broader testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater was verified from Alpha 7 to Alpha 8 and Alpha readiness tests are complete, but Beta 1 installation and upgrade are pending physical-device verification. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates.
 
 ## Disclaimer
 
