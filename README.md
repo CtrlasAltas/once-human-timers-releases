@@ -113,6 +113,17 @@ We are currently in **Beta**. Alpha development and the 17 core physical-device 
 - [x] Automated build and 32 tests passed; signed APK verified, including matching official certificate, unchanged permissions, license assets and R8 protection.
 - [ ] Physical-device verification of Beta 3, including update installation, backup and restore, media fallback, counter editing, timer rescheduling and layout regression tests.
 
+### Next release — planned Android home screen widgets
+
+- [ ] Add native Android home screen widgets for any built-in or custom timer and counter; allow users to select the timer and add multiple widgets from the Android widget picker or the app.
+- [ ] Default widget appearance follows our dashboard card design, with an independent widget color scheme that is not changed by the dashboard theme, wallpaper, or floating-window settings.
+- [ ] Support individual widget customization: background, text and accent colors, background opacity, text size, internal padding, and layout that adapts to launcher-supported widget resizing.
+- [ ] Add widget appearance settings within the app, with live preview, color selection and reset-to-default controls. A single tap anywhere on a home screen widget opens a dedicated, compact customization dialog for that widget (not the main dashboard); provide Save/Cancel and reuse the app's visual style.
+- [ ] Keep the widget synchronized with its associated timer and current schedule, even when the main app is closed, using battery-conscious native Android widget updates. Preserve offline operation and avoid additional tracking or unnecessary permissions.
+- [ ] Verify widget addition, multiple instances, independent appearance, direct tap-to-customize behavior, resizing, persistence after restart and app update, timer changes, removal and missing/deleted timers across supported Android versions and launchers. Evaluate how to preserve widget appearance preferences in configuration backups while respecting Android's launcher-owned widget placement.
+
+These features are planned, not yet available in Beta 3.
+
 ### Beta testing checklist
 
 - [ ] Install and run on different Android versions and devices
