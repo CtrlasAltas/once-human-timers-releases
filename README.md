@@ -4,9 +4,9 @@
 
 ## Download
 
-**Latest native beta: [Download 0.3.0 Beta 3 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-beta3/Once_Human_Timers_0.3.0-beta3_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-beta3)
+**Latest native beta: [Download 0.3.0 Beta 4 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-beta4/Once_Human_Timers_0.3.0-beta4_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-beta4)
 
-Beta 3 continues public testing after the 17 Alpha readiness tests passed on a physical Android device. It adds lightweight configuration backups, a combined counter editor and improved settings navigation. Explicit UTC labels, proprietary freeware licensing, offline third-party notices and R8 code obfuscation are retained. The native package, permanent signing certificate and Android permissions are unchanged. Existing native preview users can update from Settings → About or manually install the signed APK without uninstalling. Please report installation or compatibility problems.
+Beta 4 adds independently customizable Android home screen widgets and portable widget styles. Beta 3's lightweight configuration backups, combined counter editor and settings navigation are retained, along with explicit UTC labels, proprietary freeware licensing, offline third-party notices and R8 code obfuscation. All 17 Alpha readiness tests passed on a physical Android device; Beta 4 passed 39 automated tests. The native package, permanent signing certificate and Android permissions are unchanged. Existing native preview users can update from Settings → About or manually install the signed APK without uninstalling. Please report installation or compatibility problems.
 
 **The native Kotlin beta is the only recommended download for new users.** Earlier native preview builds are available in the [release history](https://github.com/CtrlasAltas/once-human-timers-releases/releases); use the current Beta for testing.
 
@@ -19,6 +19,7 @@ Testing builds may contain bugs. The native beta supports in-place updates withi
 - Official game news from the publisher website, categorized updates, fixes and developer news, private local bookmarks, unread state, and optional news notifications (off by default). Full articles open on their original publisher pages. Articles open by tapping their titles.
 - Custom countdowns, recurring timers, a counter with a combined name/value editor and saved layouts. New custom timers appear below the clock; existing saved order is retained. Countdown actions use compact icons in both dashboard styles.
 - Floating timers over other apps, configurable opacity and font size.
+- Independently styled Android home screen widgets with integrated remaining-time progress, live appearance preview, tap-to-customize and applicable timer controls.
 - Per-layout sound and popup notification switches and alert timing; shared alert volume and custom MP3.
 - Eleven borderless theme presets (including pure-black AMOLED, Terminal, Ember, Magenta, Dusty Rose and Blush Pink), arranged by color, with a custom theme editor and individual color resets.
 - Personal dashboard wallpaper with a live preview, brightness, blur, unrestricted 0–100% card opacity, Fit/Fill and positioning.
@@ -39,19 +40,28 @@ Only download the APK from this official repository. Android may show a sideload
 
 ## Update the app
 
-**Alpha 3–6 users:** install Beta 3 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
+**Alpha 3–6 users:** install Beta 4 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
 
 For subsequent native testing updates, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Select Download update, wait for the separate verification stage, then select Install update and approve Android's installer. If installation permission is missing, use Allow app updates or Settings → Android setup → Install app updates. Return to About; the verified APK will be retained and rechecked before installation. The app verifies the APK's package, version, official signing certificate and GitHub checksum when provided. You can always download the APK manually via Releases and install it over the previous version of the same channel without uninstalling.
 
 The app does not check for updates automatically or install silently.
 
+## Home screen widgets
+
+1. Open **Settings → Widgets → Add widget**, choose the saved layout and timer/counter, then continue and confirm placement in your Android launcher. Alternatively add the widget through the launcher's widget picker. Multiple widgets can be added.
+2. Tap anywhere on a widget to open its customization dialog directly over the home screen. The same editor is available in **Settings → Widgets**. Choose background, fill, name and countdown colors, opacity, font sizes and internal padding with live preview. Save appearance changes; applicable timer actions take effect immediately. Fixed timers expose appearance only.
+3. Resize using your launcher's usual long-press and resize handles. Widget styles are independent of dashboard themes, wallpaper and floating-window settings. Changing default widget appearance affects future widgets only.
+4. Each widget follows its selected timer and layout even if the timer is hidden or another dashboard layout is active. The app's active-layout alert policy is unchanged. The colored fill represents remaining time without a numeric percentage; counters and schedules with unknown durations use a neutral background. Shorter running countdowns use a native countdown view, while progress fill and long day-based labels refresh periodically to conserve battery. Android may defer updates.
+5. Permanently deleting a timer or layout retires its associated widgets. Android owns physical placement/removal, so a retired widget shows a minimal long-press removal notice. Removing an Android widget preserves its saved appearance for reuse or deletion in Settings → Widgets.
+
 ## Backup & restore
 
 Open **Settings → About → Backup & restore**. Create a backup, choose where to save the `.ohtbackup` file with Android's file picker, and keep it somewhere safe. Restore opens the file picker, validates the selected backup, and asks for confirmation before replacing your existing configuration; it does not merge settings.
 
-- Includes custom timer definitions, timer order and visibility, saved layouts, counter names and values, global settings, themes, wallpaper adjustments, alert preferences, bookmarks and news notification preferences.
-- Excludes running countdown progress, absolute custom date targets, old alarm history, cached news/update downloads, Android permission grants, wallpaper image bytes and MP3 bytes. Restored duration timers are stopped, custom date targets must be set again, Visional Wheel resets and built-in timers use current schedules. Android permissions are checked separately.
+- Includes custom timer definitions, timer order and visibility, saved layouts, counter names and values, global settings, themes, wallpaper adjustments, alert preferences, bookmarks, news notification preferences, widget defaults and saved widget appearances.
+- Excludes running countdown progress, absolute custom date targets, old alarm history, cached news/update downloads, Android permission grants, wallpaper image bytes, MP3 bytes, launcher widget IDs and home screen placement. Restored duration timers are stopped, custom date targets must be set again, Visional Wheel resets and built-in timers use current schedules. Android permissions are checked separately.
 - Media references and checksums enable reuse of matching accessible original files or matching private copies. If media is missing or inaccessible, the default wallpaper or sound is used, adjustments are retained and the app reports the fallback. Media chosen before Beta 3 may need to be reselected once to record the original document reference; Android may require reselection after reinstall or on another device.
+- Version 2 backups include portable widget appearance designs. Beta 3 (version 1) backups are supported. Existing widgets with matching restored designs remain associated when possible; missing designs retire the widgets. Re-add widgets through the launcher and reuse saved styles on another installation. Android controls physical placement.
 - Backups are versioned, compressed and checksummed. Corrupt or unsupported files are rejected before configuration is changed. No additional storage permission, internet access or automatic cloud upload is required. Backups can contain filenames, bookmarks and preferences; keep them private.
 
 ## Feedback & testing
@@ -113,20 +123,18 @@ We are currently in **Beta**. Alpha development and the 17 core physical-device 
 - [x] Automated build and 32 tests passed; signed APK verified, including matching official certificate, unchanged permissions, license assets and R8 protection.
 - [ ] Physical-device verification of Beta 3, including update installation, backup and restore, media fallback, counter editing, timer rescheduling and layout regression tests.
 
-### Next release — planned Android home screen widgets
+### Beta 4 — Android home screen widgets implementation and verification
 
-- [ ] Add native Android home screen widgets for any built-in or custom timer and counter; allow users to select the timer and add multiple widgets from the Android widget picker or the app.
-- [ ] Default widget appearance follows our dashboard card design, with an independent widget color scheme that is not changed by the dashboard theme, wallpaper, or floating-window settings.
-- [ ] Use the widget's customizable accent fill as an integrated countdown progress bar: fill the available width at 100% time remaining, decrease proportionally toward 0% as the timer runs, and refill on reset/restart or the next recurring cycle. Keep the timer text readable over both filled and unfilled areas. Show only the timer name and remaining time; no numeric percentage label or separate progress caption is needed. Derive progress from the timer's actual duration or known schedule interval; use a neutral display for counters or timers without a meaningful duration rather than showing invented percentages. Refresh the fill in a battery-conscious manner and test paused, expired and recurring states.
-- [ ] Support individual widget customization: background, text and accent colors, background opacity, text size, internal padding, and layout that adapts to launcher-supported widget resizing.
-- [ ] Add a dedicated Settings → Widgets section (alongside Appearance, Timers, Android and About), maintaining compact navigation. Include Add widget, Default appearance for new instances and an active-widget list with individual pencil/edit controls. Changing defaults affects only new widgets; editing one instance never changes other widgets, dashboard or floating-window appearance.
-- [ ] Reuse the same compact widget customization editor from Settings → Widgets and a single tap anywhere on a home screen widget (not the main dashboard). Include live preview, color selection, reset-to-default controls and Save/Cancel, using the app's own design.
-- [ ] Keep home screen widgets independent of dashboard visibility and active saved layout: hiding a timer or switching layouts must not remove or rebind an existing widget. Keep each widget linked to its selected timer. Permanently deleting a timer must retire every associated widget, stop its updates and remove it from active-widget management (no automatic reassignment). Android launchers own widget placement/removal; where the launcher cannot remove an individual widget programmatically, show a minimal deleted-timer notice instructing the user to remove it with a long press. Test this behavior without affecting other widgets.
-- [ ] Keep the widget surface display-only (timer name, remaining time and visual progress, with no control buttons). Its tap-to-customize dialog should include applicable existing timer actions/settings alongside appearance controls (for example adjustable countdowns and Visional Wheel phase controls; counters may expose their name/value editor). Fixed-schedule timers without adjustable values show only appearance controls, never artificial timer actions. Changes act on the same underlying timer state, not a separate countdown.
-- [ ] Keep the widget synchronized with its associated timer and current schedule, even when the main app is closed, using battery-conscious native Android widget updates. Preserve offline operation and avoid additional tracking or unnecessary permissions.
-- [ ] Verify widget addition, multiple instances, independent appearance, direct tap-to-customize behavior, resizing, persistence after restart and app update, timer changes, removal and missing/deleted timers across supported Android versions and launchers. Evaluate how to preserve widget appearance preferences in configuration backups while respecting Android's launcher-owned widget placement.
-
-These features are planned, not yet available in Beta 3.
+- [x] Add native Android home screen widgets for built-in/custom timers and counters from the app or Android widget picker.
+- [x] Define independent widget appearances, default styles, individual background/text/progress colors, opacity, font sizes, padding, and launcher-responsive dimensions.
+- [x] Use proportional remaining-time accent fill with no percentage text, neutral display for unknown durations/counters, and correct pause/repeat/reset progress calculations.
+- [x] Add a dedicated Settings → Widgets page with add, default appearance, active widgets and reusable saved styles.
+- [x] Reuse the compact tap-to-customize editor with live preview, color selection, per-color resets, and Save/Cancel; expose only applicable timer controls.
+- [x] Keep widgets bound to their source timer and layout, independent of dashboard visibility and layout switching. Retire associated widgets on permanent deletion and display a launcher removal notice.
+- [x] Use battery-conscious native countdown and coalesced widget refreshes; no new permissions, continuous service or tracking.
+- [x] Extend configuration backups to portable widget designs; keep Beta 3 backup compatibility, omit launcher IDs, positions and live countdowns.
+- [x] Release build and all 39 automated tests passed; signed APK verified, including matching permanent certificate, widget manifest, unchanged permissions, license assets and R8 protection.
+- [ ] Physical-device verification of Beta 4: installation/update, launcher placement, multiple instances, tap-to-customize, independent appearance, resize, timer transitions, hidden timers/layout switching, deletion, restart, backup restoration and battery behavior.
 
 ### Beta testing checklist
 
@@ -138,6 +146,7 @@ These features are planned, not yet available in Beta 3.
 - [ ] Offline timers, schedule sync failure, news and bookmarks
 - [ ] Public tester feedback and critical bug review
 - [ ] Backup and restore, media fallback, and combined counter editor
+- [ ] Home screen widgets, independent styles, timer controls, resizing and backup restoration
 
 **Deferred, optional:** background game news notification when a new article appears. This test has not passed yet and does not block the public beta. No personal results are transmitted automatically.
 
@@ -149,15 +158,15 @@ These features are planned, not yet available in Beta 3.
 
 ## Privacy and permissions
 
-Timer data, themes, layouts and preferences stay on your device. A selected wallpaper is copied privately into the app's local storage; it is not uploaded and requires no gallery or storage permission. The native app uses internet access for app update checks/downloads, manual schedule refresh, news refresh when the news screen is opened or refreshed, and optional background news notifications (off by default). Full articles, help and feedback open the original external sites, which have their own privacy practices. Local bookmarks and personal testing checklist results remain on the device. Configuration backup files are created only at your request and saved to the location you choose; media contents are excluded. The app does not automatically transmit logs, settings or personal information. Exact alarms, notifications, overlays and foreground services support the timer features. Android's install permission is only used for user-approved updates.
+Timer data, themes, layouts, widget designs and preferences stay on your device. A selected wallpaper is copied privately into the app's local storage; it is not uploaded and requires no gallery or storage permission. The native app uses internet access for app update checks/downloads, manual schedule refresh, news refresh when the news screen is opened or refreshed, and optional background news notifications (off by default). Full articles, help and feedback open the original external sites, which have their own privacy practices. Local bookmarks and personal testing checklist results remain on the device. Configuration backup files are created only at your request and saved to the location you choose; media contents are excluded. The app does not automatically transmit logs, settings or personal information. Exact alarms, notifications, overlays and foreground services support the timer features. Android's install permission is only used for user-approved updates.
 
 ## Known limitations
 
-Native Beta 3 has passed 32 automated tests, build, package, permission, license asset, obfuscation and signing checks, but has not yet been verified across different Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need broader testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater was verified from Alpha 7 to Alpha 8 and Alpha readiness tests are complete, but Beta 3 installation and upgrade are pending physical-device verification. Please also verify timer, alert, overlay, settings and news behavior after installing the obfuscated APK. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates.
+Native Beta 4 has passed 39 automated tests, build, package, widget manifest, permission, license asset, obfuscation and signing checks, but has not yet been verified across different Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need broader testing. Launcher placement/removal is controlled by Android; widget progress and long countdown display refresh periodically and may be delayed by Android. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater was verified from Alpha 7 to Alpha 8 and Alpha readiness tests are complete, but Beta 4 installation and upgrade are pending physical-device verification. Please verify backup, widgets, timers, alerts, overlay, settings and news behavior after installing the obfuscated APK. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates.
 
 ## License
 
-Copyright © 2026 Aevryn. All rights reserved. Once Human Timers is free to use and proprietary (closed source). See the [software license](LICENSE) for permitted use and restrictions. You are welcome to share official download links and show the app in screenshots, reviews, videos and streams. Unauthorized redistribution, repackaging and reuse of proprietary project code or assets are not permitted, subject to applicable law. Third-party licenses and publisher rights remain unaffected. The exact [Beta 3 runtime dependency licenses and notices](THIRD_PARTY_NOTICES.txt) are also bundled offline in Settings → About.
+Copyright © 2026 Aevryn. All rights reserved. Once Human Timers is free to use and proprietary (closed source). See the [software license](LICENSE) for permitted use and restrictions. You are welcome to share official download links and show the app in screenshots, reviews, videos and streams. Unauthorized redistribution, repackaging and reuse of proprietary project code or assets are not permitted, subject to applicable law. Third-party licenses and publisher rights remain unaffected. The exact [Beta 4 runtime dependency licenses and notices](THIRD_PARTY_NOTICES.txt) are also bundled offline in Settings → About.
 
 ## Disclaimer
 
