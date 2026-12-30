@@ -4,13 +4,13 @@
 
 ## Download
 
-**Latest native testing build: [Download 0.3.0 Alpha 11 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-alpha11/Once_Human_Timers_0.3.0-alpha11_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-alpha11)
+**Latest native beta: [Download 0.3.0 Beta 1 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-beta1/Once_Human_Timers_0.3.0-beta1_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-beta1)
 
-Alpha 11 addresses the temporary Android setup panel during recurring-timer startup, moves news bookmarks to the header, enlarges category buttons, simplifies the beta-readiness checklist to the five outstanding tests and prevents the Counter title from splitting mid-word. The custom timer controls were approved on a physical phone in Alpha 10 and remain unchanged. Alpha 10 users can update from Settings → About or manually install the signed APK without uninstalling.
+Beta 1 begins public testing after all 17 Alpha readiness tests passed on a physical Android device. The native app retains the Alpha 11 features, package and permanent signing certificate. Alpha 11 users can update from Settings → About or manually install the signed APK without uninstalling. Please report installation or compatibility problems.
 
 | Channel | For | Download |
 | --- | --- | --- |
-| Native testing (Alpha/Beta) | Testers who want to try the latest native Android features and report bugs | [Testing releases (marked Pre-release)](https://github.com/CtrlasAltas/once-human-timers-releases/releases) |
+| Native public beta | Testers who want to try the latest native Android features and report bugs | [Testing releases (marked Pre-release)](https://github.com/CtrlasAltas/once-human-timers-releases/releases) |
 | Stable | Players who prefer the established build | [Latest stable APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/latest) |
 
 The native testing app installs separately from the stable app, so you can keep both. Testing builds may contain bugs and their settings are separate. No migration from the stable app is performed yet.
@@ -41,7 +41,7 @@ Only download the APK from this official repository. Android may show a sideload
 
 ## Update the app
 
-**Alpha 3–6 users:** install Alpha 11 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
+**Alpha 3–6 users:** install Beta 1 manually over your existing native preview (without uninstalling). Earlier updater versions may fail verification or stall.
 
 For subsequent native testing updates, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Select Download update, wait for the separate verification stage, then select Install update and approve Android's installer. If installation permission is missing, use Allow app updates or Settings → Android setup → Install app updates. Return to About; the verified APK will be retained and rechecked before installation. The app verifies the APK's package, version, official signing certificate and GitHub checksum when provided. You can always download the APK manually via Releases and install it over the previous version of the same channel without uninstalling.
 
@@ -55,9 +55,9 @@ Please include the app version (shown in About), Android version, device model, 
 
 ## Development & testing
 
-We are currently in **Alpha**. Alpha is for feature development and refinement; beta starts when the core app is feature-complete and reliable on physical devices, with no known critical bugs. Stable release comes after public beta and verified migration from the original stable app.
+We are currently in **Beta**. Alpha development and the 17 core physical-device readiness tests are complete. Beta focuses on public feedback, Android compatibility and regression testing, before verified migration and a stable release.
 
-**Settings → About → Development & testing** displays the project total and only the five outstanding beta tests. Testers can tick individual items locally for their installed version; this does not change this project-wide checklist or upload results. The complete project testing history remains below. Please report problems through GitHub issues with version, phone model, Android version and steps to reproduce.
+**Settings → About → Development & testing** shows the completed Alpha milestone and a new Beta testing checklist. Testers can tick individual items locally for their installed version; this does not change this project-wide checklist or upload results. Please report problems through GitHub issues with version, phone model, Android version and steps to reproduce.
 
 ### Confirmed milestones
 - [x] Native Android migration
@@ -65,18 +65,18 @@ We are currently in **Alpha**. Alpha is for feature development and refinement; 
 - [x] Public APK distribution
 - [x] In-app updater confirmed (Alpha 7 → Alpha 8)
 
-### Beta readiness
+### Completed Alpha readiness
 
-**Project progress: 12/17 tests confirmed on a physical Android device in Alpha 9 (71%).** This records actual project testing, not certification for every Android device. In Alpha 10, the custom countdown controls, icon sizing and grid ergonomics were approved by the project tester. A transient Android setup panel during short recurring timer startup was reported; Alpha 11 implements a targeted fix, pending physical-device verification. New builds require regression testing; the remaining unchecked items must be verified before beta.
+**17/17 tests confirmed (100%)** on the project tester's physical Android device: 12 on Alpha 9 and the remaining five on Alpha 11. The Alpha 10 custom timer control inspection and Alpha 11 recurring-timer setup-panel fix also passed. Schedule synchronization failure handling passed. These results do not certify every device.
 
 **Interface & appearance**
-- [ ] Finalized application interface and settings navigation
+- [x] Finalized application interface and settings navigation
 - [x] Portrait and landscape grid layouts
 - [x] Themes, custom colors and wallpaper
 - [x] Live sliders and independent floating-window opacity
 
 **Timer reliability**
-- [ ] Automatic Visional Wheel phase switching
+- [x] Automatic Visional Wheel phase switching
 - [x] Background alerts and locked-screen notifications
 - [x] Timer recovery after device restart
 - [x] Custom and recurring timers
@@ -84,17 +84,29 @@ We are currently in **Alpha**. Alpha is for feature development and refinement; 
 - [x] EU/NA reset calculations and local/UTC display
 
 **Settings & persistence**
-- [ ] Saved layouts, timer order and visibility
+- [x] Saved layouts, timer order and visibility
 - [x] Preferences and timer state retained after restart/update
-- [ ] Custom alert sounds and per-layout alert switches
+- [x] Custom alert sounds and per-layout alert switches
 
 **Connectivity & privacy**
 - [x] Full offline timer functionality
-- [ ] Schedule sync and connection failure handling
+- [x] Schedule sync and connection failure handling
 - [x] Official news refresh
 - [x] Bookmark persistence
 
-**Project gate:** no known critical bugs before beta. Automated tests and APK signing checks do not replace physical-device testing.
+**Alpha exit:** all 17 readiness tests passed; no known blocking bugs reported. Automated tests and APK signing checks do not replace physical-device testing.
+
+### Beta testing checklist
+
+- [ ] Install and run on different Android versions and devices
+- [ ] In-app update from Alpha 11, preserving timers and preferences
+- [ ] Timer, alert, floating-window and saved-layout regression tests
+- [ ] Alerts in deep sleep, battery saving, lock screen and after reboot
+- [ ] Compact and grid layouts, themes, wallpaper and font scaling
+- [ ] Offline timers, schedule sync failure, news and bookmarks
+- [ ] Public tester feedback and critical bug review
+
+**Deferred, optional:** background game news notification when a new article appears. This test has not passed yet and does not block the public beta. No personal results are transmitted automatically.
 
 ### Stable release requirements
 - [ ] Successful public beta testing
@@ -108,7 +120,7 @@ Timer data, themes, layouts and preferences stay on your device. A selected wall
 
 ## Known limitations
 
-Native builds are under active development and have not yet been verified across all Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need real-device testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater and 12 beta-readiness items were confirmed on a physical Android phone by Alpha 9. The six custom timer controls were approved in Alpha 10; Alpha 11 startup behavior, news navigation and Counter title layout require physical-device regression testing, and other devices still need compatibility testing. Schedule refresh and optional news notifications also need physical-device testing. Season end and unconfirmed maintenance-end dates are estimates. The native preview is not a replacement for the established stable installation yet.
+Native Beta 1 has not yet been verified across different Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need broader testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater was verified from Alpha 7 to Alpha 8 and Alpha readiness tests are complete, but Beta 1 installation and upgrade are pending physical-device verification. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates. The native beta is not a replacement for the established stable installation yet.
 
 ## Disclaimer
 
