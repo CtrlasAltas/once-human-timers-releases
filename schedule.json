@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "revision": 1,
-  "nextUpdate": "2026-12-30T23:00:00Z",
+  "revision": 2,
+  "nextUpdate": "2027-01-13T23:00:00Z",
   "maintenanceMinutes": 120,
   "seasonName": "Dissonant Resonance",
   "seasonEnd": "2027-03-19T22:00:00Z",
   "seasonConfirmed": false,
-  "updateSource": "https://www.oncehuman.game/news/update/20261216/40780_1323066.html",
+  "updateSource": "https://www.oncehuman.game/news/update/20261230/40780_1324526.html",
   "seasonSource": "https://www.oncehuman.game/news/devBlog/20261113/40781_1319568.html"
 }
