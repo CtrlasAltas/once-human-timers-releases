@@ -8,12 +8,9 @@
 
 Beta 1 begins public testing after all 17 Alpha readiness tests passed on a physical Android device. The native app retains the Alpha 11 features, package and permanent signing certificate. Alpha 11 users can update from Settings → About or manually install the signed APK without uninstalling. Please report installation or compatibility problems.
 
-| Channel | For | Download |
-| --- | --- | --- |
-| Native public beta | Testers who want to try the latest native Android features and report bugs | [Testing releases (marked Pre-release)](https://github.com/CtrlasAltas/once-human-timers-releases/releases) |
-| Stable | Players who prefer the established build | [Latest stable APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/latest) |
+**The native Kotlin beta is the only recommended download for new users.** Earlier native preview builds are available in the [release history](https://github.com/CtrlasAltas/once-human-timers-releases/releases); use the current Beta for testing.
 
-The native testing app installs separately from the stable app, so you can keep both. Testing builds may contain bugs and their settings are separate. No migration from the stable app is performed yet.
+The native beta installs separately from the former Capacitor app (0.2.7). Testing builds may contain bugs. Existing legacy installations remain functional, but their settings are not imported into the beta.
 
 ## What it does
 
@@ -45,7 +42,7 @@ Only download the APK from this official repository. Android may show a sideload
 
 For subsequent native testing updates, open **Settings → About → Check for update**. A new testing release is offered only for the native testing channel. Select Download update, wait for the separate verification stage, then select Install update and approve Android's installer. If installation permission is missing, use Allow app updates or Settings → Android setup → Install app updates. Return to About; the verified APK will be retained and rechecked before installation. The app verifies the APK's package, version, official signing certificate and GitHub checksum when provided. You can always download the APK manually via Releases and install it over the previous version of the same channel without uninstalling.
 
-Stable builds use their own update channel. Never try to replace the native preview with the stable APK. The app does not check for updates automatically or install silently.
+The former Capacitor app uses a separate package and update channel; it cannot be upgraded directly into the native beta. The app does not check for updates automatically or install silently.
 
 ## Feedback & testing
 
@@ -120,7 +117,7 @@ Timer data, themes, layouts and preferences stay on your device. A selected wall
 
 ## Known limitations
 
-Native Beta 1 has not yet been verified across different Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need broader testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater was verified from Alpha 7 to Alpha 8 and Alpha readiness tests are complete, but Beta 1 installation and upgrade are pending physical-device verification. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates. The native beta is not a replacement for the established stable installation yet.
+Native Beta 1 has not yet been verified across different Android phones. Device-specific battery restrictions, alarms after deep sleep and custom overlays need broader testing. Wallpaper card opacity is unrestricted; choose a value that keeps your timer text readable. The in-app updater was verified from Alpha 7 to Alpha 8 and Alpha readiness tests are complete, but Beta 1 installation and upgrade are pending physical-device verification. Optional background news notifications remain untested. Season end and unconfirmed maintenance-end dates are estimates. Migration from the former 0.2.7 app remains a prerequisite for the future native stable release.
 
 ## Disclaimer
 
