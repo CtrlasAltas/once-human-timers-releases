@@ -138,6 +138,7 @@ if(id==='update'||id==='season'){r.sync=_w5('Synchronize timer schedule',_w10,'s
 r.bell=_w5('Enable sound alert',()=>_w1e(id),'bell','icon');r.pop=_w5('Pop out timer',()=>_ww(id),'pop','icon');actions.append(r.bell,r.pop);
 e.append(track,note);
 if(id==='wheel'){
+actions.prepend(_w5('Edit Visional Wheel time',()=>_we('wheel'),'edit','icon'));
 controls.append(_w5('Started',()=>{_wr.wheel={target:Date.now()+30*_w1.MINUTE,open:true};_w7([id]);}),_w5('Ended',()=>{_wr.wheel={target:Date.now()+30*_w1.MINUTE,open:false};_w7([id]);}));e.append(controls);
 }else if(id==='update'||id==='season'){
 const sourceRow=_ws('div','source-row');r.source=_ws('a','','Source');r.source.target='_blank';r.source.rel='noopener noreferrer';r.syncStatus=_ws('span');sourceRow.append(r.source,r.syncStatus);e.append(sourceRow);
@@ -224,16 +225,23 @@ finally{clearTimeout(timeout);_w19=false;_w1c();}
 }
 function _wa(t){const d=new Date(t);return new Date(t-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
 function _wk(){
-const counter=_wf==='counter',date=_w0('timer-kind').value==='date';
-_w0('timer-fields').hidden=counter;_w0('counter-fields').hidden=!counter;
+const counter=_wf==='counter',wheel=_wf==='wheel',custom=!counter&&!wheel,date=_w0('timer-kind').value==='date';
+_w0('timer-fields').hidden=!custom;_w0('counter-fields').hidden=!counter;_w0('wheel-fields').hidden=!wheel;
 _w0('duration-fields').hidden=date;_w0('date-fields').hidden=!date;
-for(const id of ['hours','minutes','seconds']){_w0(id).required=!counter&&!date;_w0(id).disabled=counter||date;}
-_w0('target').required=!counter&&date;_w0('target').disabled=counter||!date;_w0('timer-name').required=!counter;_w0('timer-name').disabled=counter;_w0('counter-value').disabled=!counter;_w0('counter-name').disabled=!counter;
+for(const id of ['hours','minutes','seconds']){_w0(id).required=custom&&!date;_w0(id).disabled=!custom||date;}
+_w0('target').required=custom&&date;_w0('target').disabled=!custom||!date;_w0('timer-name').required=custom;_w0('timer-name').disabled=!custom;
+for(const id of ['timer-kind','repeat','alarm'])_w0(id).disabled=!custom;
+_w0('counter-value').disabled=!counter;_w0('counter-name').disabled=!counter;
+for(const id of ['wheel-minutes','wheel-seconds']){_w0(id).required=wheel;_w0(id).disabled=!wheel;}
 }
 function _we(id){
 _wf=id;
 _w0('editor-error').hidden=true;
-_w0('editor-title').textContent=id==='counter'?'Edit counter':id?'Edit timer':'New timer';
+_w0('editor-title').textContent=id==='counter'?'Edit counter':id==='wheel'?'Edit Visional Wheel time':id?'Edit timer':'New timer';
+if(id==='wheel'){
+const remaining=Math.ceil(_w1.wheelPhase(_wr.wheel,Date.now()).remaining/1000);
+_w0('wheel-minutes').value=Math.floor(remaining/60);_w0('wheel-seconds').value=remaining%60;
+}
 const c=_wr.custom.find(c=>c.id===id);
 _w0('timer-name').value=c?.name||'Custom timer';_w0('timer-kind').value=c?.kind||'duration';
 const secs=Math.floor((c?.duration||30*_w1.MINUTE)/1000);
@@ -246,6 +254,13 @@ _wk();_w0('edit-dialog').showModal();
 _w0('new-timer').addEventListener('click',()=>_we(null));_w0('timer-kind').addEventListener('change',_wk);_w0('cancel-edit').addEventListener('click',()=>_w0('edit-dialog').close());
 _w0('edit-form').addEventListener('submit',e=>{
 e.preventDefault();const now=Date.now(),err=m=>{_w1a(_w0('editor-error'),m);_w0('editor-error').hidden=false;};
+if(_wf==='wheel'){
+const minutes=_w0('wheel-minutes').value,seconds=_w0('wheel-seconds').value;
+if(minutes===''||seconds==='')return err('Enter both minutes and seconds.');
+try{_wr.wheel=_w1.setWheelRemaining(_wr.wheel,now,Number(minutes),Number(seconds));}
+catch(error){return err(error.message);}
+_w0('edit-dialog').close();_w7(['wheel']);return;
+}
 if(_wf==='counter'){
 const n=Number(_w0('counter-value').value);if(!Number.isInteger(n)||n<0||n>999999||_w0('counter-value').value==='')return err('Enter a number from 0 to 999999.');
 _wr.counter={name:_w0('counter-name').value.trim()||'Counter',value:n};_w0('edit-dialog').close();_w7();return;

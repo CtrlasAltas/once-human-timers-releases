@@ -25,7 +25,7 @@ let cycle=Math.max(0,days), target=_wg(wall+cycle*14*_w0);
 while(target<=now){target=_wg(wall+(++cycle)*14*_w0);}
 return target;
 }
-function _wp(now,anchor,duration){
+function _wq(now,anchor,duration){
 const start=_wk(now-duration,anchor);
 if(start<=now&&now<start+duration)return {target:start+duration,period:duration,maintenance:true,estimated:start!==anchor};
 const target=_wk(now,anchor);
@@ -39,7 +39,7 @@ const two=n=>String(n).padStart(2,'0');
 return short?two(Math.floor(sec/60))+':'+two(sec%60):
 (sec>=86400?Math.floor(sec/86400)+'d ':'')+two(Math.floor(sec%86400/3600))+':'+two(Math.floor(sec%3600/60))+':'+two(sec%60);
 }
-function _wq(raw,now){
+function _wr(raw,now){
 if(!raw||raw.schema!==1||!Number.isSafeInteger(raw.revision)||raw.revision<1||!Number.isInteger(raw.maintenanceMinutes)||raw.maintenanceMinutes<15||raw.maintenanceMinutes>720)throw Error('Invalid schedule');
 if(typeof raw.nextUpdate!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(raw.nextUpdate))throw Error('Invalid schedule date');
 const anchor=Date.parse(raw.nextUpdate);
@@ -59,11 +59,18 @@ const offset=id==='devbox'||id==='medbag'?(na?7*_w1:0):id==='daily'?(na?13:6)*_w
 id==='weekly'?4*_w0+(na?13:6)*_w1:id==='vendor'?(na?5*_w0+6*_w1:4*_w0+23*_w1):0;
 return _wn(now,_wb[id],offset);
 }
-function _wr(wheel,now){
+function _ws(wheel,now){
 if(!wheel.target)return {target:0,open:false,remaining:30*_w2,phases:0};
 const phases=now<wheel.target?0:Math.floor((now-wheel.target)/(30*_w2))+1;
 const target=wheel.target+phases*30*_w2;
 return {target,open:phases%2===0?wheel.open:!wheel.open,remaining:target-now,phases};
+}
+function _wp(wheel,now,minutes,seconds){
+if(!Number.isInteger(minutes)||!Number.isInteger(seconds)||minutes<0||minutes>30||seconds<0||seconds>60||minutes*60+seconds>1800)
+throw RangeError('Enter a remaining time from 00:00 to 30:00.');
+const open=_ws(wheel,now).open;
+const remaining=(minutes*60+seconds)*1000;
+return remaining?{target:now+remaining,open}:{target:now+30*_w2,open:!open};
 }
 function _w8(c,now){
 if(c.kind==='date')return {target:c.target,remaining:Math.max(0,c.target-now),status:c.target>now?'Running':'Finished',period:Math.max(1,c.target-c.start)};
@@ -87,10 +94,10 @@ const name=_wi[id];
 let x;
 if(id==='counter')return {id,name:m.counter.name,count:m.counter.value};
 if(id==='wheel'){
-const w=_wr(m.wheel,now);
+const w=_ws(m.wheel,now);
 x={name:w.open?'Visional Wheel ends in':'Visional Wheel starts in',target:w.target,remaining:w.remaining,period:30*_w2,phase:w.open?'active':'waiting',note:w.target?'':'Not started',short:true};
 }else if(id==='update'){
-const u=_wp(now,m.schedule.anchor,m.schedule.duration);
+const u=_wq(now,m.schedule.anchor,m.schedule.duration);
 x={name:u.maintenance?'Maintenance ends':'Next update',target:u.target,remaining:u.target-now,period:u.period,note:u.maintenance?'Estimated maintenance end':u.estimated?'Estimated recurring schedule':'Published schedule',source:m.schedule.source};
 }else if(id==='season'){
 x={name,target:m.schedule.season,remaining:Math.max(0,m.schedule.season-now),period:Math.max(1,m.schedule.season-m.seasonStart),note:m.schedule.seasonName+' · '+(m.schedule.seasonConfirmed?'Confirmed end date':'Estimated end date'),source:m.schedule.seasonSource};
@@ -104,9 +111,9 @@ const s=_w8(c,now);x={...s,name:c.name,short:c.kind==='duration'&&c.duration<60*
 return {id,...x,digits:_w7(x.remaining,x.short),progress:x.period>0?_w6(x.remaining/x.period):0};
 }
 function _wh(now){
-return {region:'EU',utc:false,theme:'original',layout:'compact',schedule:_wq(_w5,Math.max(now,Date.parse(_w5.nextUpdate))),seasonStart:now,wheel:{target:0,open:false},counter:{name:'Counter',value:0},custom:[],order:[..._wl],hidden:[],alerts:[]};
+return {region:'EU',utc:false,theme:'original',layout:'compact',schedule:_wr(_w5,Math.max(now,Date.parse(_w5.nextUpdate))),seasonStart:now,wheel:{target:0,open:false},counter:{name:'Counter',value:0},custom:[],order:[..._wl],hidden:[],alerts:[]};
 }
 const _wc=(t,utc)=>new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'short',...(utc?{timeZone:'UTC'}:{})}).format(t);
-const _w4={MINUTE:_w2,HOUR:_w1,DAY:_w0,feed:_wa,bundled:_w5,names:_wi,order:_wl,fixed:_wb,nextFixed:_wj,wheelPhase:_wr,customState:_w8,act:_w3,describe:_w9,makeModel:_wh,countdown:_w7,validate:_wq,formatDate:_wc,nextUpdate:_wk,updateWindow:_wp,clamp:_w6};
+const _w4={MINUTE:_w2,HOUR:_w1,DAY:_w0,feed:_wa,bundled:_w5,names:_wi,order:_wl,fixed:_wb,nextFixed:_wj,wheelPhase:_ws,setWheelRemaining:_wp,customState:_w8,act:_w3,describe:_w9,makeModel:_wh,countdown:_w7,validate:_wr,formatDate:_wc,nextUpdate:_wk,updateWindow:_wq,clamp:_w6};
 if(typeof module!=='undefined'&&module.exports)module.exports=_w4;else _wo.OHTCore=_w4;
 })(typeof window==='undefined'?globalThis:window);
