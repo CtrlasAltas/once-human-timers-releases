@@ -61,7 +61,7 @@
     .grid-actions{margin-top:5px}
     .live-alert-status{margin:8px 0 0;padding:7px 10px;border-radius:7px;background:var(--surface2);color:var(--accent);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
     .live-alert-status[hidden],#live-timers [hidden]{display:none}
-    /* The Android overlay is a compact name-and-countdown row, not a dashboard card. */
+    /* Shared Android-style floating panel: one header, one compact row per selected timer. */
     #compact-popout{display:none}
     body.timer-popout{margin:0;min-width:0;background:#0b100d}
     .timer-popout .header,.timer-popout .skip,.timer-popout .trust,.timer-popout .section,.timer-popout .footer,.timer-popout .hero-grid>div:first-child,.timer-popout #live-timers>:not(#compact-popout){display:none}
@@ -73,9 +73,13 @@
     .compact-floater-head span{font-size:10px;line-height:1;color:var(--muted);letter-spacing:.035em}
     .compact-floater-close{appearance:none;display:grid;place-items:center;min-width:24px;min-height:22px;padding:0 3px;border:0;border-radius:4px;background:transparent;color:var(--text);font:20px/1 system-ui,sans-serif;cursor:pointer}
     .compact-floater-close:hover{background:var(--surface2)}
-    .compact-floater-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:23px}
-    #compact-popout-name{font-size:11px;line-height:1.2;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    #compact-popout-time{font:600 15px/1.3 ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap;flex-shrink:0}
+    #compact-popout-rows{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;align-items:center;column-gap:6px;row-gap:2px}
+    .compact-floater-row{display:contents}
+    .compact-floater-row>.compact-floater-close{color:var(--muted);font-size:17px;min-height:25px;min-width:22px}
+    .compact-floater-row>.compact-floater-close:hover{color:var(--text)}
+    .compact-floater-time{text-align:right}
+    .compact-floater-name{font-size:11px;line-height:1.2;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .compact-floater-time{font:600 15px/1.3 ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap;flex-shrink:0}
     @media(max-width:380px){.timer-action,.live-sync{min-width:30px;min-height:32px;padding:4px}.timer-actions{gap:0}.timer-action svg{width:19px;height:19px}}
 
     /* Real Android screenshots: display a uniform viewport, keep the full images intact. */
@@ -130,7 +134,7 @@
           <div class="timer" id="live-card-daily"><small>Daily reset</small><div class="time live-digits" id="live-daily" role="timer" aria-live="off">--:--:--</div><div class="bar" aria-hidden="true"><span id="live-daily-bar" style="width:0%"></span></div><div class="timer-actions grid-actions"><button type="button" class="timer-action alert-action" data-alert="daily" aria-label="Enable page alert for Daily reset" aria-pressed="false" title="Enable page alert for Daily reset" disabled><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 14 5.6 11.8V7.8C5.6 2 14.4 2 14.4 7.8v4L16.4 14Z M9 17h2"/><path class="bell-slash" d="M2.8 2.4 17.6 17.6"/></svg></button><button type="button" class="timer-action popout-action" data-popout="daily" aria-label="Pop out Daily reset" title="Pop out Daily reset" disabled><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.8 4.6H3.6v11.8h11.8V9.2M9 11 17 3M11.6 3H17v5.4"/></svg></button></div></div>
         </div>
         <button type="button" class="widget live-widget" id="live-widget" aria-label="Restart 30-second home screen widget demo" title="Restart widget demo" disabled><span>Home screen widget<small>30-second demo · tap to restart</small></span><span class="time" id="live-widget-time" role="timer" aria-live="off">00:30</span></button>
-        <div id="compact-popout" aria-label="Floating timer"><div class="compact-floater-head"><span id="compact-floater-heading">TIMERS</span><button type="button" class="compact-floater-close" id="compact-popout-close" aria-label="Close floating timer" title="Close floating timer">×</button></div><div class="compact-floater-row"><span id="compact-popout-name">Timer</span><span id="compact-popout-time" role="timer" aria-live="off">--:--:--</span></div></div>
+        <div id="compact-popout" aria-label="Floating timers"><div class="compact-floater-head"><span id="compact-floater-heading">TIMERS</span><button type="button" class="compact-floater-close" id="compact-popout-close" aria-label="Close all floating timers" title="Close all floating timers">×</button></div><div id="compact-popout-rows" aria-label="Popped-out timers"></div></div>
         <div id="live-alert-status" class="live-alert-status" role="status" hidden></div>
         <p class="sample">Game countdowns use our app's schedules and your device clock. Alerts work while this page is open. The widget is a repeating demo.</p>
         <noscript><p class="sample">Enable JavaScript to run the live countdowns.</p></noscript>
@@ -280,7 +284,13 @@
       let reached=[];
       const actionStatus=byId('live-alert-status');
       const params=new URLSearchParams(location.search);
-      const popupId=params.get('popout');
+      const validTimer=id=>Object.prototype.hasOwnProperty.call(timerNames,id);
+      const initialRows=[...new Set((params.get('popout')||'').split(',').filter(validTimer))];
+      const isPopout=initialRows.length>0;
+      const floatRows=new Map();
+      const floatProtocol='once-human-timers-floating-v2';
+      let floatWindow=null,floatReady=false,pending=new Set(),lastFit='';
+      const origin=location.origin;
       function notice(message){
         actionStatus.textContent=message;
         actionStatus.hidden=false;
@@ -297,25 +307,119 @@
           b.setAttribute('aria-label',label);b.title=label;
         });
       }
+      function rememberRows(){
+        if(!isPopout||!floatRows.size)return;
+        const url=new URL(location.href);
+        url.searchParams.set('popout',[...floatRows.keys()].join(','));
+        url.searchParams.set('region',region);
+        history.replaceState(null,'',url.href);
+      }
+      function fitFloatingWindow(){
+        if(!isPopout||!floatRows.size)return;
+        const panel=byId('compact-popout');
+        const rect=panel.getBoundingClientRect();
+        // Window-size requests are advisory. Browsers may enforce a minimum or open a tab.
+        const width=Math.ceil(rect.width+12),height=Math.ceil(rect.height+12);
+        const key=width+','+height;
+        if(lastFit===key)return;
+        lastFit=key;
+        try{
+          if(window.opener&&!window.opener.closed){
+            window.resizeTo(width+Math.max(0,window.outerWidth-window.innerWidth),height+Math.max(0,window.outerHeight-window.innerHeight));
+          }
+        }catch(e){}
+      }
+      function requestFit(){requestAnimationFrame(fitFloatingWindow);}
+      function addFloatingTimer(id){
+        if(!validTimer(id)||floatRows.has(id))return;
+        const row=document.createElement('div');
+        row.className='compact-floater-row';row.dataset.timerId=id;
+        const name=document.createElement('span');
+        name.className='compact-floater-name';name.textContent=timerLabel(id);
+        const time=document.createElement('span');
+        time.className='compact-floater-time';time.setAttribute('role','timer');time.setAttribute('aria-live','off');time.textContent=byId('live-'+id).textContent;
+        const close=document.createElement('button');
+        close.type='button';close.className='compact-floater-close';close.textContent='×';close.title='Remove '+timerLabel(id);close.setAttribute('aria-label',close.title);
+        close.addEventListener('click',()=>removeFloatingTimer(id));
+        row.append(name,time,close);
+        byId('compact-popout-rows').append(row);
+        floatRows.set(id,{row,name,time,close});
+        rememberRows();requestFit();
+      }
+      function removeFloatingTimer(id){
+        const item=floatRows.get(id);
+        if(!item)return;
+        item.row.remove();floatRows.delete(id);
+        if(!floatRows.size){window.close();return;}
+        rememberRows();requestFit();
+      }
+      function setFloatingRegion(next){
+        if(next!=='EU'&&next!=='NA')return;
+        if(region!==next)delete targets.daily;
+        region=next;
+        rememberRows();
+        tick(true);
+      }
+      function toWindow(target,command,extra={}){
+        try{if(target&&!target.closed)target.postMessage({protocol:floatProtocol,command,...extra},origin);}catch(e){}
+      }
+      function flushFloating(){
+        if(!floatReady||!floatWindow||floatWindow.closed)return;
+        toWindow(floatWindow,'region',{region});
+        pending.forEach(id=>toWindow(floatWindow,'add',{id}));
+        pending.clear();
+      }
       function configurePopout(){
-        if(!Object.prototype.hasOwnProperty.call(timerNames,popupId))return;
+        if(!isPopout)return;
         if(params.get('region')==='NA')region='NA';
         document.body.classList.add('timer-popout');
-        document.title=timerNames[popupId]+' · Once Human Timers';
-        byId('compact-popout-name').textContent=timerNames[popupId];
-        byId('compact-popout-close').addEventListener('click',()=>{
-          window.close();
-        });
+        document.title='Floating timers · Once Human Timers';
+        byId('compact-popout-close').addEventListener('click',()=>window.close());
+        initialRows.forEach(addFloatingTimer);
+        if(typeof ResizeObserver==='function')new ResizeObserver(requestFit).observe(byId('compact-popout'));
+        requestFit();
       }
+      // Only a same-origin opener can control the shared child window. The
+      // ready handshake also queues rapid clicks before the child finishes loading.
+      window.addEventListener('message',event=>{
+        const msg=event.data;
+        if(event.origin!==origin||!msg||msg.protocol!==floatProtocol)return;
+        if(isPopout){
+          if(!window.opener||event.source!==window.opener)return;
+          if(msg.command==='hello')toWindow(window.opener,'ready');
+          else if(msg.command==='add'&&validTimer(msg.id)){addFloatingTimer(msg.id);tick(true);}
+          else if(msg.command==='region')setFloatingRegion(msg.region);
+          else if(msg.command==='refresh')refresh();
+        }else if(event.source===floatWindow&&msg.command==='ready'){
+          floatReady=true;flushFloating();
+        }
+      });
       function showPopout(id){
-        const url=new URL(location.href);
-        url.hash='';url.search='';url.searchParams.set('popout',id);url.searchParams.set('region',region);
-        const width=id==='update'?280:230;
-        const child=window.open(url.href,'once-human-timers-'+id,'popup,width='+width+',height=82,resizable=yes,scrollbars=no');
-        if(!child){notice('Pop-out blocked by the browser. Allow pop-ups to open this timer.');return;}
-        try{child.opener=null;child.focus();}catch(e){}
+        if(!validTimer(id)||isPopout)return;
+        if(!floatWindow||floatWindow.closed){
+          pending.clear();floatReady=false;
+          const url=new URL(location.href);
+          url.hash='';url.search='';url.searchParams.set('popout',id);url.searchParams.set('region',region);
+          // Reuse the same named window after a dashboard reload instead of navigating it away.
+          const child=window.open('','once-human-timers-floating','popup,width=280,height=90,resizable=yes,scrollbars=no');
+          if(!child){notice('Pop-out blocked by the browser. Allow pop-ups to open this timer.');return;}
+          floatWindow=child;
+          let alreadyFloating=false;
+          try{
+            const current=new URL(child.location.href);
+            alreadyFloating=current.origin===origin&&current.pathname===url.pathname&&
+              (current.searchParams.get('popout')||'').split(',').some(validTimer);
+          }catch(e){}
+          if(!alreadyFloating){
+            try{child.location.replace(url.href);}catch(e){floatWindow=null;notice('Unable to open the floating timer window.');return;}
+          }
+        }
+        pending.add(id);
+        toWindow(floatWindow,'hello');
+        try{floatWindow.focus();}catch(e){}
       }
       configurePopout();
+      if(isPopout)toWindow(window.opener,'ready');
       function paintBar(id,remaining,period){byId('live-'+id+'-bar').style.width=(period>0?clamp(remaining/period)*100:0)+'%';}
       function paintTimer(id,target,period,now){
         const old=targets[id];
@@ -325,11 +429,14 @@
         targets[id]={target,label:timerLabel(id)};
         const digits=countdown(target-now);
         byId('live-'+id).textContent=digits;
-        if(popupId===id){
+        const floating=floatRows.get(id);
+        if(floating){
           const name=timerLabel(id);
-          byId('compact-popout-name').textContent=name;
-          byId('compact-popout-time').textContent=digits;
-          if(id==='update'&&document.title!==name+' · Once Human Timers')document.title=name+' · Once Human Timers';
+          if(floating.name.textContent!==name){
+            floating.name.textContent=name;floating.close.title='Remove '+name;floating.close.setAttribute('aria-label',floating.close.title);
+            requestFit();
+          }
+          if(floating.time.textContent!==digits)floating.time.textContent=digits;
         }
         paintBar(id,target-now,period);
       }
@@ -350,6 +457,7 @@
       function tick(force=false){
         const now=Date.now();
         if(force||Math.floor(now/1000)!==lastSecond)renderGame(now);
+        if(isPopout)return;
         const elapsed=Math.max(0,performance.now()-widgetStart)%30000;
         const remaining=30000-elapsed;
         const digits=countdown(remaining,true);
@@ -369,6 +477,7 @@
           if(next.anchor!==schedule.anchor||next.duration!==schedule.duration)delete targets.update;
           schedule=next;source.href=next.source;lastSync=Date.now();
           status.textContent='Synced '+localSync.format(lastSync);
+          if(!isPopout&&floatReady)toWindow(floatWindow,'refresh');
         }catch(e){
           status.textContent=lastSync?'Sync failed · last synced '+localSync.format(lastSync):'Sync failed · bundled schedule';
         }finally{
@@ -382,6 +491,7 @@
           if(region!==button.dataset.region)delete targets.daily;
           region=button.dataset.region;
           regions.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+          if(floatReady)toWindow(floatWindow,'region',{region});
           tick(true);
         });
       });
@@ -402,7 +512,7 @@
       widget.addEventListener('click',()=>{widgetStart=performance.now();tick(true);});
       sync.addEventListener('click',refresh);
       tick(true);
-      setInterval(tick,100);
+      setInterval(tick,isPopout?250:100);
       document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick(true);});
       refresh();
     })();
@@ -470,6 +580,7 @@
   </script>
 </body>
 </html>
+
 
 
 
