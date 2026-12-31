@@ -50,6 +50,27 @@
     .live-widget .time{flex-shrink:0}
     @media(max-width:380px){#live-timers .timer{padding:10px}#live-update{font-size:1.65rem}.live-widget{padding:11px}.live-widget .time{font-size:1.15rem}}
 
+    /* Native-style timer actions. Icon targets remain distinct at narrow widths. */
+    .timer-actions{display:flex;align-items:center;justify-content:flex-end;gap:2px;flex-shrink:0}
+    .timer-action{display:grid;place-items:center;appearance:none;border:0;background:transparent;color:var(--accent);min-width:34px;min-height:34px;padding:5px;border-radius:6px;cursor:pointer}
+    .timer-action svg{width:21px;height:21px}
+    .timer-action:disabled{opacity:.5;cursor:default}
+    .timer-action:hover,.live-sync:hover:not(:disabled){background:var(--surface2)}
+    .alert-action[aria-pressed="false"]{color:var(--muted)}
+    .alert-action[aria-pressed="true"] .bell-slash{display:none}
+    .grid-actions{margin-top:5px}
+    .live-alert-status{margin:8px 0 0;padding:7px 10px;border-radius:7px;background:var(--surface2);color:var(--accent);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+    .live-alert-status[hidden],#live-timers [hidden]{display:none}
+    body.timer-popout{background:var(--bg);min-width:0}
+    .timer-popout .header,.timer-popout .skip,.timer-popout .trust,.timer-popout .section,.timer-popout .footer,.timer-popout .hero-grid>div:first-child,.timer-popout .visual-head,.timer-popout .live-widget,.timer-popout .popout-action,.timer-popout #live-timers>.sample:not(.popup-note){display:none}
+    .timer-popout .hero{padding:10px;border:0;background:none}
+    .timer-popout .hero-grid{display:block;padding:0}
+    .timer-popout .visual{max-width:none;width:100%;margin:0;padding:10px;border-radius:12px;box-shadow:none}
+    .timer-popout #live-timers .timer-grid{display:block}.timer-popout #live-timers .timer-grid[hidden]{display:none}
+    .timer-popout #live-timers .timer{margin:0;padding:12px}
+    .timer-popout #live-timers .time{font-size:clamp(1.25rem,8vw,2.4rem)}
+    @media(max-width:380px){.timer-action,.live-sync{min-width:30px;min-height:32px;padding:4px}.timer-actions{gap:0}.timer-action svg{width:19px;height:19px}}
+
     /* Real Android screenshots: display a uniform viewport, keep the full images intact. */
     #screenshots{background:linear-gradient(180deg,var(--bg),#0e1711)}
     .shot-tabs{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 24px}
@@ -90,19 +111,20 @@
       </div>
       <div class="visual" id="live-timers" aria-label="Live timer and widget demonstration">
         <div class="visual-head"><strong>Live timers</strong><div class="live-region" role="group" aria-label="Game server"><button type="button" class="region-button" data-region="EU" aria-pressed="true" disabled>EU</button><button type="button" class="region-button" data-region="NA" aria-pressed="false" disabled>NA</button></div></div>
-        <div class="timer">
-          <div class="live-title"><small id="live-update-title">Next update</small><button type="button" class="live-sync" id="live-sync" aria-label="Synchronize timer schedule" title="Synchronize timer schedule" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button></div>
+        <div class="timer" id="live-card-update">
+          <div class="live-title"><small id="live-update-title">Next update</small><div class="timer-actions"><button type="button" class="live-sync" id="live-sync" aria-label="Synchronize timer schedule" title="Synchronize timer schedule" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button><button type="button" class="timer-action alert-action" data-alert="update" aria-label="Enable page alert for Next update" aria-pressed="false" title="Enable page alert for Next update" disabled><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 14 5.6 11.8V7.8C5.6 2 14.4 2 14.4 7.8v4L16.4 14Z M9 17h2"/><path class="bell-slash" d="M2.8 2.4 17.6 17.6"/></svg></button><button type="button" class="timer-action popout-action" data-popout="update" aria-label="Pop out Next update" title="Pop out Next update" disabled><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.8 4.6H3.6v11.8h11.8V9.2M9 11 17 3M11.6 3H17v5.4"/></svg></button></div></div>
           <div class="time live-digits" id="live-update" role="timer" aria-live="off">--:--:--</div>
           <div class="bar" aria-hidden="true"><span id="live-update-bar" style="width:0%"></span></div>
           <p class="live-date" id="live-update-date">Loading schedule…</p>
           <div class="live-meta"><a id="live-source" href="https://github.com/CtrlasAltas/once-human-timers-releases/blob/main/schedule.json" target="_blank" rel="noopener noreferrer">Source</a><span id="live-sync-status" role="status">Waiting for schedule</span></div>
         </div>
         <div class="timer-grid">
-          <div class="timer"><small>Loot reset</small><div class="time live-digits" id="live-loot" role="timer" aria-live="off">--:--:--</div><div class="bar" aria-hidden="true"><span id="live-loot-bar" style="width:0%"></span></div></div>
-          <div class="timer"><small>Daily reset</small><div class="time live-digits" id="live-daily" role="timer" aria-live="off">--:--:--</div><div class="bar" aria-hidden="true"><span id="live-daily-bar" style="width:0%"></span></div></div>
+          <div class="timer" id="live-card-loot"><small>Loot reset</small><div class="time live-digits" id="live-loot" role="timer" aria-live="off">--:--:--</div><div class="bar" aria-hidden="true"><span id="live-loot-bar" style="width:0%"></span></div><div class="timer-actions grid-actions"><button type="button" class="timer-action alert-action" data-alert="loot" aria-label="Enable page alert for Loot reset" aria-pressed="false" title="Enable page alert for Loot reset" disabled><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 14 5.6 11.8V7.8C5.6 2 14.4 2 14.4 7.8v4L16.4 14Z M9 17h2"/><path class="bell-slash" d="M2.8 2.4 17.6 17.6"/></svg></button><button type="button" class="timer-action popout-action" data-popout="loot" aria-label="Pop out Loot reset" title="Pop out Loot reset" disabled><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.8 4.6H3.6v11.8h11.8V9.2M9 11 17 3M11.6 3H17v5.4"/></svg></button></div></div>
+          <div class="timer" id="live-card-daily"><small>Daily reset</small><div class="time live-digits" id="live-daily" role="timer" aria-live="off">--:--:--</div><div class="bar" aria-hidden="true"><span id="live-daily-bar" style="width:0%"></span></div><div class="timer-actions grid-actions"><button type="button" class="timer-action alert-action" data-alert="daily" aria-label="Enable page alert for Daily reset" aria-pressed="false" title="Enable page alert for Daily reset" disabled><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 14 5.6 11.8V7.8C5.6 2 14.4 2 14.4 7.8v4L16.4 14Z M9 17h2"/><path class="bell-slash" d="M2.8 2.4 17.6 17.6"/></svg></button><button type="button" class="timer-action popout-action" data-popout="daily" aria-label="Pop out Daily reset" title="Pop out Daily reset" disabled><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.8 4.6H3.6v11.8h11.8V9.2M9 11 17 3M11.6 3H17v5.4"/></svg></button></div></div>
         </div>
         <button type="button" class="widget live-widget" id="live-widget" aria-label="Restart 30-second home screen widget demo" title="Restart widget demo" disabled><span>Home screen widget<small>30-second demo · tap to restart</small></span><span class="time" id="live-widget-time" role="timer" aria-live="off">00:30</span></button>
-        <p class="sample">Game countdowns use our app's schedules and your device clock. The widget is a repeating demo.</p>
+        <div id="live-alert-status" class="live-alert-status" role="status" hidden></div>
+        <p class="sample">Game countdowns use our app's schedules and your device clock. Alerts work while this page is open. The widget is a repeating demo.</p>
         <noscript><p class="sample">Enable JavaScript to run the live countdowns.</p></noscript>
       </div>
     </div></section>
@@ -243,20 +265,70 @@
       const widget=byId('live-widget');
       let region='EU', schedule=validate(bundled,Math.max(Date.now(),Date.parse(bundled.nextUpdate))), syncing=false, lastSync=0;
       let targetKey=0, baseline=Date.now(), widgetStart=performance.now(), lastSecond=-1;
+      const alertButtons=[...document.querySelectorAll('#live-timers [data-alert]')];
+      const popoutButtons=[...document.querySelectorAll('#live-timers [data-popout]')];
+      const timerNames={update:'Next update',loot:'Loot reset',daily:'Daily reset'};
+      const alerts=new Set(), targets={};
+      let reached=[];
+      const actionStatus=byId('live-alert-status');
+      const params=new URLSearchParams(location.search);
+      const popupId=params.get('popout');
+      function notice(message){
+        actionStatus.textContent=message;
+        actionStatus.hidden=false;
+      }
+      function timerLabel(id){return id==='update'?byId('live-update-title').textContent:timerNames[id];}
+      function updateActionLabels(){
+        alertButtons.forEach(b=>{
+          const id=b.dataset.alert, enabled=alerts.has(id);
+          const label=(enabled?'Disable':'Enable')+' page alert for '+timerLabel(id);
+          b.setAttribute('aria-label',label);b.title=label;b.setAttribute('aria-pressed',String(enabled));
+        });
+        popoutButtons.forEach(b=>{
+          const label='Pop out '+timerLabel(b.dataset.popout);
+          b.setAttribute('aria-label',label);b.title=label;
+        });
+      }
+      function configurePopout(){
+        if(!Object.prototype.hasOwnProperty.call(timerNames,popupId))return;
+        if(params.get('region')==='NA')region='NA';
+        document.body.classList.add('timer-popout');
+        document.title=timerNames[popupId]+' · Once Human Timers';
+        Object.keys(timerNames).forEach(id=>byId('live-card-'+id).hidden=id!==popupId);
+        if(popupId==='update')document.querySelector('#live-timers .timer-grid').hidden=true;
+        const note=document.createElement('p');note.className='sample popup-note';note.textContent='Live countdown · page alerts while open';
+        byId('live-timers').append(note);
+      }
+      function showPopout(id){
+        const url=new URL(location.href);
+        url.hash='';url.search='';url.searchParams.set('popout',id);url.searchParams.set('region',region);
+        const child=window.open(url.href,'once-human-timers-'+id,'popup,width=360,height=265,resizable=yes,scrollbars=yes');
+        if(!child){notice('Pop-out blocked by the browser. Allow pop-ups to open this timer.');return;}
+        try{child.opener=null;child.focus();}catch(e){}
+      }
+      configurePopout();
       function paintBar(id,remaining,period){byId('live-'+id+'-bar').style.width=(period>0?clamp(remaining/period)*100:0)+'%';}
       function paintTimer(id,target,period,now){
+        const old=targets[id];
+        if(alerts.has(id)&&old&&old.target!==target&&old.target<=now){
+          reached.push(old.label+' reached zero');
+        }
+        targets[id]={target,label:timerLabel(id)};
         byId('live-'+id).textContent=countdown(target-now);
         paintBar(id,target-now,period);
       }
       function renderGame(now){
+        reached=[];
         const u=updateWindow(now,schedule.anchor,schedule.duration);
         if(targetKey!==u.target){targetKey=u.target;baseline=now;}
-        byId('live-update-title').textContent=u.maintenance?'Maintenance ends':'Next update';
+        const label=u.maintenance?'Maintenance ends':'Next update';
+        if(byId('live-update-title').textContent!==label){byId('live-update-title').textContent=label;updateActionLabels();}
         const note=u.maintenance?'Estimated maintenance end':u.estimated?'Estimated recurring schedule':'Published schedule';
         byId('live-update-date').textContent=localDate.format(u.target)+' · '+note;
         paintTimer('update',u.target,u.period||Math.max(1,u.target-baseline),now);
         paintTimer('loot',periodic(now,4*HOUR),4*HOUR,now);
         paintTimer('daily',periodic(now,DAY,(region==='NA'?13:6)*HOUR),DAY,now);
+        if(reached.length)notice(reached.join(' · '));
         lastSecond=Math.floor(now/1000);
       }
       function tick(force=false){
@@ -278,6 +350,7 @@
           const next=validate(await response.json(),Date.now());
           if(next.revision<schedule.revision)throw Error('Older schedule');
           if(next.revision===schedule.revision&&(next.anchor!==schedule.anchor||next.duration!==schedule.duration||next.source!==schedule.source))throw Error('Conflicting revision');
+          if(next.anchor!==schedule.anchor||next.duration!==schedule.duration)delete targets.update;
           schedule=next;source.href=next.source;lastSync=Date.now();
           status.textContent='Synced '+localSync.format(lastSync);
         }catch(e){
@@ -290,11 +363,25 @@
       regions.forEach(button=>{
         button.disabled=false;
         button.addEventListener('click',()=>{
+          if(region!==button.dataset.region)delete targets.daily;
           region=button.dataset.region;
           regions.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
           tick(true);
         });
       });
+      alertButtons.forEach(button=>{
+        button.disabled=false;
+        button.addEventListener('click',()=>{
+          const id=button.dataset.alert;
+          if(alerts.has(id))alerts.delete(id);else alerts.add(id);
+          updateActionLabels();
+        });
+      });
+      popoutButtons.forEach(button=>{
+        button.disabled=false;
+        button.addEventListener('click',()=>showPopout(button.dataset.popout));
+      });
+      updateActionLabels();
       widget.disabled=false;
       widget.addEventListener('click',()=>{widgetStart=performance.now();tick(true);});
       sync.addEventListener('click',refresh);
@@ -367,4 +454,5 @@
   </script>
 </body>
 </html>
+
 
