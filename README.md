@@ -220,10 +220,10 @@ Native Beta 6 has passed 46 automated tests, build, package, widget manifest, pe
 
 ## License
 
-Copyright © 2026 Aevryn. All rights reserved. Once Human Timers is free to use and proprietary (closed source). See the [software license](LICENSE) for permitted use and restrictions. You are welcome to share official download links and show the app in screenshots, reviews, videos and streams. Unauthorized redistribution, repackaging and reuse of proprietary project code or assets are not permitted, subject to applicable law. Third-party licenses and publisher rights remain unaffected. The exact [Beta 6 runtime dependency licenses and notices](THIRD_PARTY_NOTICES.txt) are also bundled offline in Settings → About.
+Copyright © 2026 Aevryn. All rights reserved. Once Human Timers is free to use and proprietary. The same [software license](LICENSE) covers the native Android APK, official website and browser-based Web Timers, including the original client-side code and assets. The readable development source is maintained privately; the browser receives only the generated deployment needed to run Web Timers. Public availability of the deployed code does not grant a source-code license. See the license for permitted use, restrictions and applicable-law exceptions. You are welcome to share official download links and show the app in screenshots, reviews, videos and streams. Unauthorized redistribution, repackaging and reuse of proprietary project code or assets are not permitted, subject to applicable law. Third-party licenses and publisher rights remain unaffected. The exact [Beta 6 runtime dependency licenses and notices](THIRD_PARTY_NOTICES.txt) are also bundled offline in Settings → About.
 
 ## Disclaimer
 
 This is an unofficial fan-made companion, not affiliated with or endorsed by Once Human or its publisher. It does not modify the game or interact with game files or accounts.
 
-This public repository is for APK distribution, release notes, installation instructions, feedback and official-announcement schedule metadata. Application source code is maintained in a separate private repository.
+This public repository is for APK distribution, release notes, installation instructions, feedback, official-announcement schedule metadata and the deployed website/Web Timers. Readable Android and website source code is maintained in a separate private repository. The website distribution contains no source maps or private development files.

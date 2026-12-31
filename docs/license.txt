@@ -1,0 +1,29 @@
+ONCE HUMAN TIMERS
+Proprietary freeware license
+
+Copyright © 2026 Aevryn. All rights reserved.
+
+This license applies to the original, copyright-protected software, documentation and other project-owned materials of Once Human Timers, including the native Android APK, official project website, browser-based Web Timers and their client-side code and original assets. Third-party software, game names, trademarks, news and other third-party materials remain subject to their own rights and licenses.
+
+Permitted use
+
+You may download and install an official copy of the Android app, access and use the official website and Web Timers in your browser, use their features free of charge, and make copies necessary for that use or as permitted by applicable law. You may share official project and download links, discuss or review the app, and show its interface in screenshots, videos and streams. No account or payment to the developer is required to use its timer features.
+
+Restrictions
+
+Except where permission has been granted in writing or applicable law permits it, you may not copy, reproduce, modify, extract or reuse the project's proprietary code or original assets in another product; distribute or repackage the APK, website, Web Timers or derivative versions outside official distribution; sell copies of the app or web software; remove copyright or attribution notices; or represent the project or its original work as your own. No source-code license or right to sublicense the proprietary material is granted.
+
+These restrictions do not limit mandatory rights under applicable law, including lawful backup, observation, study, testing or decompilation for interoperability where permitted. They do not restrict independently developed software or rights granted by third-party licenses.
+
+Third-party software
+
+Third-party components retain their respective licenses and copyright notices. See Third-party licenses in Settings > About for Android components. Nothing in this license overrides their terms. Once Human Timers is an independent, unofficial companion application; it is not associated with or endorsed by the game's publishers.
+
+Warranty
+
+The Android app, website and Web Timers are provided as is, without warranties to the extent permitted by applicable law. Timer and announcement information may be incomplete, delayed or incorrect. Mandatory consumer rights and any liability that cannot lawfully be excluded remain unaffected.
+
+Permission and contact
+
+For requests to reuse proprietary materials or redistribute the app or web software, contact the project maintainer through the official GitHub releases repository. Feedback and permission requests posted on GitHub are public.
+https://github.com/CtrlasAltas/once-human-timers-releases

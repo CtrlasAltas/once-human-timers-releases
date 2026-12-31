@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="copyright" content="Copyright © 2026 Aevryn. All rights reserved."><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Once Human Web Timers – Live Game Reset Countdown &amp; Custom Timers</title>
 <meta name="description" content="Free browser-based Once Human timers for EU and NA servers. Live reset countdowns, Visional Wheel, custom recurring timers, sound alerts and compact floating timers.">
 <link rel="canonical" href="https://ctrlasaltas.github.io/once-human-timers-releases/timers/">
 <meta name="theme-color" content="#0b100e"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="timers.css?v=web1"><link rel="stylesheet" href="../site-tools.css?v=web1">
-<script src="../site-tools.js?v=web1" defer></script><script src="core.js?v=web1" defer></script><script src="timers.js?v=web1" defer></script>
+<link rel="stylesheet" href="timers.css?v=714db47741a4"><link rel="stylesheet" href="../site-tools.css?v=1c022e93bfaa">
+<script src="../site-tools.js?v=fecae6c03421" defer></script><script src="core.js?v=4c2fe37d87d8" defer></script><script src="timers.js?v=09abf6f920fa" defer></script>
 </head>
 <body>
 <header class="header"><nav class="wrap nav" aria-label="Page navigation"><a class="brand" href="../"><img src="../icon.svg" alt="" width="34" height="34"><span>Once Human <strong>/ Web Timers</strong></span></a><a href="../" class="android-link">Android app <span aria-hidden="true">↗</span></a></nav></header>
@@ -29,7 +29,7 @@
 <p class="fineprint">Sound alerts are available while this page is open and audio is allowed. Browser background restrictions may delay alerts. Nothing is saved when you reload or close the main page.</p>
 <noscript><p>Enable JavaScript to use Web Timers.</p></noscript>
 </main>
-<footer class="wrap footer"><a href="../">Android app &amp; downloads</a><a href="https://github.com/CtrlasAltas/once-human-timers-releases">GitHub</a><span>Unofficial fan-made companion · © 2026 Aevryn</span></footer>
+<footer class="wrap footer"><a href="../">Android app &amp; downloads</a><a href="https://github.com/CtrlasAltas/once-human-timers-releases">GitHub</a><a href="../license.txt">License</a><span>Unofficial fan-made companion · Copyright © 2026 Aevryn. All rights reserved.</span></footer>
 <dialog id="edit-dialog"><form id="edit-form"><h2 id="editor-title">New timer</h2><div id="timer-fields"><label>Name<input id="timer-name" required maxlength="60" placeholder="Custom timer"></label><label>Timer type<select id="timer-kind"><option value="duration">Countdown</option><option value="date">Target date &amp; time</option></select></label><div id="duration-fields"><label>Duration</label><div class="duration"><label>Hours<input id="hours" type="number" min="0" max="999" step="1" value="0" required></label><label>Minutes<input id="minutes" type="number" min="0" max="59" step="1" value="30" required></label><label>Seconds<input id="seconds" type="number" min="0" max="59" step="1" value="0" required></label></div><label class="check"><input id="repeat" type="checkbox"> Repeat automatically</label></div><div id="date-fields" hidden><label>Target date &amp; time (local device time)<input id="target" type="datetime-local"></label></div><label class="check"><input id="alarm" type="checkbox"> Sound alert at zero</label></div><div id="counter-fields" hidden><label>Name<input id="counter-name" maxlength="60"></label><label>Value<input id="counter-value" type="number" min="0" max="999999" step="1"></label></div><p id="editor-error" role="alert" hidden></p><div class="dialog-actions"><button type="button" id="cancel-edit">Cancel</button><button type="submit" class="accent-button">Save</button></div></form></dialog>
 <section id="floating-panel" aria-label="Floating timers" hidden><div class="float-head"><span>TIMERS</span><button id="close-floating" aria-label="Close all floating timers" title="Close all floating timers">×</button></div><div id="float-rows" aria-label="Popped-out timers"></div><small id="float-empty">Waiting for the timer page…</small></section>
 <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 11 6-6 6 6M12 5v14"/></svg></button>
