@@ -29,6 +29,16 @@ Testing builds may contain bugs. The native beta supports in-place updates withi
 - Offline configuration backup and restore, using a single compressed `.ohtbackup` file without duplicating wallpaper or MP3 media.
 - No ads, accounts, analytics or tracking by the app. Timers work offline.
 
+## Screenshots
+
+Real Android screenshots from **0.3.0 Beta 6**. Select a screenshot to view the complete original, including the full scrolling dashboard.
+
+| Compact list | Two-column grid | Game news | Theme presets |
+| :---: | :---: | :---: | :---: |
+| <a href="docs/screenshots/beta6/01-dashboard-compact.webp"><img src="docs/screenshots/beta6/01-dashboard-compact.webp" height="360" alt="Compact list layout with timer progress bars, Visional Wheel, custom countdown and counter."></a> | <a href="docs/screenshots/beta6/02-dashboard-grid.webp"><img src="docs/screenshots/beta6/02-dashboard-grid.webp" height="360" alt="Two-column grid of native timer cards with progress bars and countdown controls."></a> | <a href="docs/screenshots/beta6/03-game-news.webp"><img src="docs/screenshots/beta6/03-game-news.webp" height="360" alt="Official game news list with category filters, refresh and bookmark stars."></a> | <a href="docs/screenshots/beta6/06-appearance.webp"><img src="docs/screenshots/beta6/06-appearance.webp" height="360" alt="Appearance settings with multiple theme previews, layout choices and floating window settings."></a> |
+
+[**View all 12 screenshots in order**](SCREENSHOTS.md) · [Interactive website gallery](https://ctrlasaltas.github.io/once-human-timers-releases/#screenshots)
+
 ## Install on Android
 
 The native preview requires Android 8.0 (API 26) or newer.
