@@ -3,3 +3,31 @@
 [hidden]{display:none!important}.timer-popout .header,.timer-popout #main,.timer-popout .footer,.timer-popout dialog{display:none!important}.timer-popout{padding:5px;overflow:auto}.timer-popout #floating-panel{display:inline-block;width:max-content;max-width:100%;min-width:155px;border:1px solid var(--line);border-radius:7px;background:var(--surface);padding:3px 6px 5px}.float-head{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--muted);font-size:10px}.float-head button,.float-row button{background:transparent;min-height:23px;min-width:22px;padding:0 3px;font-size:18px;line-height:1}.float-row{display:contents}#float-rows{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;column-gap:6px;row-gap:2px;align-items:center}.float-name{font-size:11px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}.float-time{font:600 15px/1.3 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.float-row .progress{height:2px;margin-bottom:3px}#float-empty{font-size:11px;color:var(--muted)}
 @media(max-width:600px){.wrap{padding-inline:10px}.nav{min-height:52px}.brand{font-size:14px;gap:6px}.brand img{width:30px;height:30px}.android-link{padding:7px;font-size:12px}.dashboard{padding-top:8px}.toolbar{padding:9px;gap:6px}.toolbar-actions{gap:4px}.toolbar-actions button{font-size:12px;padding:6px;min-height:40px}.preferences{padding:8px;gap:7px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.field{flex-direction:column;align-items:stretch;gap:4px}.segments button{flex:1;min-height:40px}.field select{max-width:none;min-height:40px}.card{padding:9px;gap:4px 6px}.card .digits{font-size:clamp(18px,5.6vw,27px)}.details{font-size:11px;max-width:140px}.title{font-size:13px}.actions{gap:0}button.icon{min-width:36px;min-height:38px}.controls button{min-height:40px}.grid .card:not(.full){padding:8px;min-height:150px;aspect-ratio:1;gap:4px}.grid .card:not(.full) .digits{font-size:clamp(15px,4.7vw,23px)}.grid .card:not(.full) .details{max-width:none}.grid .card:not(.full) .controls{gap:3px}.grid .controls button svg{width:16px;height:16px}.grid .controls button{padding:3px;font-size:12px}.grid .custom-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.footer span{margin-left:0}.counter .controls{grid-column:1/-1}.float-row button{min-height:25px}}
 @media(max-width:350px){.brand img{display:none}.brand{font-size:13px}.android-link{font-size:11px}.toolbar{flex-wrap:wrap}.toolbar-actions{flex:1;justify-content:flex-end}.grid .card:not(.full) .digits{font-size:14px}}
+/* Grid cards size to their contents, rather than clipping controls in a fixed ratio. */
+@media(min-width:601px){
+ .grid .card:not(.full){display:grid;grid-template-columns:minmax(0,1fr) max-content;min-height:110px;aspect-ratio:auto;align-content:start;gap:4px 8px;padding:10px 12px}
+ .grid .card:not(.full) .title{grid-column:1;grid-row:1}
+ .grid .card:not(.full) .actions{grid-column:2;grid-row:1}
+ .grid .card:not(.full) .digits{grid-column:1;grid-row:2;font-size:clamp(20px,3vw,28px)}
+ .grid .card:not(.full) .details{grid-column:2;grid-row:2;text-align:right;font-size:11px}
+ .grid .card:not(.full) .progress{grid-column:1/-1;grid-row:3}
+ .grid .card:not(.full) .note{grid-column:1/-1;grid-row:4}
+ .grid .card:not(.full) .controls{grid-column:1/-1;grid-row:5}
+ .grid .counter:not(.full) .controls{grid-row:3}
+}
+@media(min-width:601px) and (max-width:760px){
+ .grid .card:not(.full) .digits{grid-column:1/-1}
+ .grid .card:not(.full) .details{grid-column:1/-1;grid-row:4;text-align:left}
+ .grid .card:not(.full) .note{grid-row:5}
+ .grid .card:not(.full) .controls{grid-row:6}
+}
+@media(max-width:600px){
+ .grid .card:not(.full){display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:145px;aspect-ratio:auto;gap:5px}
+ .grid .card:not(.full) .title{order:0}
+ .grid .card:not(.full) .digits{order:1}
+ .grid .card:not(.full) .progress{order:2;align-self:stretch;flex:none}
+ .grid .card:not(.full) .details{order:3;max-width:none;text-align:left}
+ .grid .card:not(.full) .note{order:3}
+ .grid .card:not(.full) .actions{order:4;margin-top:auto}
+ .grid .card:not(.full) .controls{order:5}
+}

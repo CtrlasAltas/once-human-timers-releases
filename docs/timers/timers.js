@@ -206,7 +206,7 @@ function tick(){
  }
  if(reached.length){
    const msg=reached.join(' · ')+' reached zero';notice(msg);
-   window.OHTSound.play().then(ok=>{if(!ok)notice(msg+' · Sound unavailable; use Test sound.');});
+   window.OHTSound.play().then(ok=>notice(msg+(ok?' · Sound played.':' · Sound unavailable; use Test sound.')));
  }
 }
 async function refresh(){
