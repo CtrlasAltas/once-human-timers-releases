@@ -4,6 +4,12 @@
 
 [Visit the project website](https://ctrlasaltas.github.io/once-human-timers-releases/) for the direct APK download, installation guide and feature overview.
 
+## Web Timers — browser companion
+
+[Open Web Timers](https://ctrlasaltas.github.io/once-human-timers-releases/timers/) on desktop or mobile. This separate web tool offers EU/NA and local/UTC reset schedules, the Visional Wheel, custom countdowns and target dates, a counter, built-in themes, compact or grid layouts, manual schedule sync, live progress bars, and a single compact floating window for selected timers. Sound alerts use a short built-in chime; use Test sound to check browser audio. The homepage retains its live Android feature demonstration. Website changes are independent of APK releases.
+
+Web settings and custom timers are session-only: no preference storage, accounts, analytics, desktop notification permissions or installation are used. Keep the main timer page open for alerts; browser background throttling and pop-up rules apply. Season progress is relative to the session's starting countdown because a confirmed cycle start is not available. The Android APK remains the recommended option for reliable background alarms and offline operation.
+
 ## Download
 
 **Latest native beta: [Download 0.3.0 Beta 6 APK](https://github.com/CtrlasAltas/once-human-timers-releases/releases/download/v0.3.0-beta6/Once_Human_Timers_0.3.0-beta6_Native_Preview.apk)** · [Release notes](https://github.com/CtrlasAltas/once-human-timers-releases/releases/tag/v0.3.0-beta6)
